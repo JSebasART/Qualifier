@@ -75,6 +75,56 @@ enforcement on in both tenants; 0 integration destinations.
 Design records: [`plans/`](plans/README.md). Integration guide:
 `docs/integrations.md`.
 
+## In progress: system coherence, stage 1 (2026-11-21)
+
+This work is on `develop` in `db` and `web`. It is **not on `main`, not
+deployed, and its migration is not applied** to either Supabase project. The
+goal is to connect the configuration screens, not to add features. A company
+now shows what it still needs before it can score an application, and each
+missing item links to where it is fixed.
+
+- **db**: migration `20261121000000_tenant_setup_status.sql` adds
+  `tenant_setup_status()`. It is read-only and `security invoker`; only the
+  company's own admin or a superadmin may call it. A new suite,
+  `tenant_setup_status_test.sql` (20 assertions, attacker cases first), writing
+  it caught a NULL-role bypass before it shipped. All 46 suites pass in the
+  local PGlite replay.
+- **web**:
+  - **Company page:** opens on «Puesta en marcha», and the company list shows
+    whether each company can score.
+  - **Products:** each product shows its state (without form, without
+    playbook, draft without publishing, waiting for approval, missing document
+    type, ready).
+  - **Product page:** steps, a «Ficha comercial» labelled as not affecting the
+    score, and a warning when its hiring ages differ from the playbook's.
+  - **Playbook editor:** «Antes de publicar» (test and backtest) sits above
+    «Publicar», and the latest backtest shows next to the button. The starter
+    creates a draft first and offers direct publishing only when nothing has
+    been scored.
+  - **Home:** «Qué hacer ahora» for admins and superadmins.
+  - **Configuración:** in three groups.
+  - **New application:** warns when the product has no published playbook.
+  - **Breadcrumbs:** on product, playbook and company pages.
+  - **Removed:**
+    - the folded «Crear producto» on the company page;
+    - the cards that only pointed at Privacidad › Aviso;
+    - the unused «Nombre de la escala» field;
+    - the playbook's «Descalificadores» section. grading-engine declines on any
+      `on_fail: disqualify` rule whether or not it is listed, so unticking one
+      there changed nothing.
+  - **Tests:** 637 unit tests (15 new), typecheck and lint pass.
+- **Walked** on the local harness (localhost, every migration in PGlite) as
+  superadmin, tenant admin and agent. The walk went from an empty company to
+  one ready to score: create it, create a product from the checklist, create a
+  starter draft, publish it, and the company turns ready. It also covered the
+  age-mismatch warning and the agent's warning on a product without a
+  playbook.
+- **Not verified:** the playbook test and backtest against real services (the
+  harness's orchestrator is a stub), and anything on the deployed site.
+- **To ship:** rehearse and apply the migration (RUNBOOK.md § "Apply a
+  migration") *before* promoting web. Until then, a web build that calls
+  `tenant_setup_status()` shows the checklist's error instead of the list.
+
 ## Open
 
 In the order they should be done.
