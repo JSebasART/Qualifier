@@ -262,6 +262,39 @@ On `develop` in `web`. Not deployed. No migration.
   demo, which the owner runs. CI does not run the e2e, because it needs the
   `db` repo beside `web`.
 
+### Stage 3: the privacy surface, thirteen tabs to seven (2026-11-22)
+
+On `develop` in `web` and `docs`. Not deployed. No migration. Nothing was
+removed from the database.
+
+- **Audit first.** All 13 tabs, plus «Evidencia», were walked as `medico`'s
+  administrator, `seguros`'s administrator and the superadmin. Each tab got a
+  card: what it writes, what feeds it and what it feeds. The owner approved
+  the classification, including the four marked as touching consent,
+  ARCO-POL, erasure or `integration_payload()`, which only change place.
+- **Now:** Resumen · Aviso · Consentimientos · Derechos ARCO-POL · Retención ·
+  Inventario · Registros. Incidentes is a tab for the superadmin only.
+  - **Configuración** split by use:
+    - the controller and the portal → Aviso;
+    - deadlines and access reports → ARCO-POL;
+    - «Consentimiento obligatorio» → Consentimientos.
+
+    A part saves only its own keys.
+  - **Finalidades** → Aviso. The notice is now prepared on one page.
+  - **Encargados** → Inventario.
+  - **Accesos and Transferencias** → Registros.
+  - **Confidencialidad** → the company's Configuración. A superadmin reads it
+    at its old address.
+  - **Old addresses** redirect: 307, at an anchor in the page that holds the
+    content.
+- **Retención:** one line per policy, opened one at a time.
+- **«Tú» on the staff privacy screens**, three integration messages and the
+  glossary. The vocabulary guard now catches those forms.
+- **Checks:** 24/24 e2e (12 new for privacy), 663 unit tests, typecheck, lint
+  and the build.
+- **Left as is:** the default staff confidentiality text says «usted». It is
+  a formal document stored as data, and the administrator edits it.
+
 ## Open
 
 In the order they should be done.

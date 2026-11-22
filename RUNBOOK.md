@@ -539,13 +539,14 @@ cd web && npm run e2e
 
 Playwright starts the harness when nothing listens on 3100, and reuses one
 started by hand (`npm run e2e:harness`, stopped with `npm run e2e:stop`). Every
-run first rebuilds the database (`GET /__reset`). 12 tests, about 50 s cold:
+run first rebuilds the database (`GET /__reset`). 24 tests, about 75 s:
 
 | Spec | What it proves |
 | --- | --- |
 | `demo-flow` | The demo below, start to end, as the executive and the analyst of `seguros`. |
 | `roles` | Each role's menu holds exactly what it uses. «Sin acceso» answers in place on five screens. The executive never sees decision controls. |
 | `setup` | An empty company reaches «Lista para puntuar» by following its checklist's own links. |
+| `privacy` | The seven privacy tabs by role. Each retired tab's content is in its new home, and its old address redirects there. Saving one part of the privacy settings leaves the others alone. |
 
 The orchestrator is not run. The harness simulates its result when an
 application is submitted (`HARNESS_SIMULATE_SCORING=1`, the default): it
