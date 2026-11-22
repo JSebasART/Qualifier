@@ -125,6 +125,42 @@ missing item links to where it is fixed.
   migration") *before* promoting web. Until then, a web build that calls
   `tenant_setup_status()` shows the checklist's error instead of the list.
 
+### Stage 1.5: one vocabulary, one way to say «not for you» (2026-11-21)
+
+This is on `develop` in `web` and `docs`, not deployed, and needs no
+migration. The vocabulary agreed with the owner is in `docs/ui-vocabulary.md`.
+
+- **Vocabulary:**
+  - «Usuarios» replaces «Personal», «Personas con acceso» and «Equipo».
+  - «Cliente» is used in operations; «Titular» stays only in Privacidad.
+  - «Solicitante del portal», a leftover of the removed intake, becomes «Sin
+    cliente vinculado».
+  - The Privacidad tabs «Solicitudes», «Ajustes» and «Personal» become
+    «Derechos ARCO-POL», «Configuración» and «Confidencialidad».
+  - Columns that show the number say «Puntaje».
+  - «Orquestador» and «motor de calificación» no longer reach the screen: the
+    services are «el servicio de análisis» and «el servicio de reglas».
+  - Staff screens use «tú» (about 200 strings, mostly Integraciones and
+    Privacidad). What a client reads keeps «usted».
+- **«Sin acceso»:** one component replaces six phrasings. It answers in place,
+  including Privacidad, which used to redirect to /forbidden, and it names the
+  roles that use the screen and the reader's own.
+- **Navigation:**
+  - «Panel» is now «Inicio».
+  - The menu has two titled groups: «Operación», then «Administración» (or
+    «Consulta» for an underwriter).
+  - Underwriters get Productos read-only.
+  - Administrators reach Usuarios inside Configuración.
+  - A superadmin no longer sees «Registrar cliente / solicitud»: they could
+    register an application but never attach its documents. They can still
+    correct an existing client.
+- **Tests and checks:** 641 unit tests pass, including
+  `ui-vocabulary-2026-11-21.test.ts`, which fails if a retired word, an internal
+  service name or a staff «usted» imperative comes back. Typecheck, lint and
+  the production build pass.
+- **Walked** on the local harness as underwriter, agent, tenant admin and
+  superadmin: menus, refusals, the Privacidad tabs, Configuración and Usuarios.
+
 ## Open
 
 In the order they should be done.
