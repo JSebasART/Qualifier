@@ -161,6 +161,59 @@ migration. The vocabulary agreed with the owner is in `docs/ui-vocabulary.md`.
 - **Walked** on the local harness as underwriter, agent, tenant admin and
   superadmin: menus, refusals, the Privacidad tabs, Configuración and Usuarios.
 
+### Stage 2: the client flow end to end (2026-11-22)
+
+This is on `develop` in `db`, `web` and `docs`. It is **not deployed, and
+migration `20261122000000_answer_case_info_request.sql` is not applied**.
+
+- **«Pedir más información» works again.** Since the self-service portal left
+  (2026-11-11), a case sent back for information told nobody and could leave
+  «Esperando al cliente» only by being decided.
+  - `answer_case_info_request()` (db) lets the front desk, the administrator
+    or the underwriter record the client's answer: a new document or a note.
+    The case returns to review, the deadline resumes, and a new document
+    triggers a rescore.
+  - The request shows on the application (with the answer form), on the case,
+    and as a notice on the client.
+  - `answer_case_info_request_test.sql`: 19 assertions, attacker cases first.
+- **«Dónde está».** Application and case share one bar: Registrada →
+  Documentos → Puntuación → Caso → Decisión → Carta. Where it stops, it gives
+  the cause and the action: stuck or unreadable document, service with no
+  answer, missing consent, spending cap, missing documents, waiting on the
+  client.
+- **«Te toca» on Inicio.**
+  - Agents now land on Inicio and see the analyst's requests, unreadable
+    documents, stuck applications and drafts, oldest first.
+  - Underwriters see what is overdue or due today and the answers that came
+    back. Their landing page is still «Mi cola».
+- **Fixes:**
+  - An agent's required-document count now includes the sensitive documents
+    they cannot open («2 de 3», as the analyst sees it), for submission too.
+  - The case has «Tomarlo» and «Ver cliente».
+  - «Registrar cliente» warns when the DUI is already a client.
+  - The letter says «Solicitud N.º», not a fragment of the case id, and
+    «cliente».
+- **Tests and checks:** 657 unit tests, typecheck, lint and the production
+  build pass.
+- **Walked** on the local harness: underwriter takes a case and asks for
+  information → agent sees it in «Te toca», on the client and on the
+  application, and answers → the case returns to its analyst, whose «Te toca»
+  shows «Respuesta recibida». Also checked: the agent's document count, the
+  DUI warning and the letter.
+  - The walk caught an ambiguous embed (`case_comments` → `cases` has two
+    foreign keys, PGRST201) that production would also have refused; fixed
+    before commit.
+- **Not verified:** a rescore after an answer with a document, because the
+  harness's orchestrator is a stub.
+- **Pre-existing pgTAP problems**, not caused by these changes (both checked
+  with the new migrations skipped):
+  - `crm_retention_files_test` fails 2 of 54 in the local replay with or
+    without them, probably date-dependent (business days on a weekend).
+  - `crm_connectors_test` assertion 144 fails on some runs and passes on
+    others.
+- **Next.js:** the build reports that the installed version has a known
+  security vulnerability. Nothing was upgraded.
+
 ## Open
 
 In the order they should be done.
