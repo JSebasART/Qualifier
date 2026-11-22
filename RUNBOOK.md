@@ -473,6 +473,10 @@ This requires Docker: the Supabase CLI runs Postgres, Auth and Storage in
 containers. Then, in each service, fill `.env` (`web`: `.env.local`) and run
 `npm install && npm run dev`.
 
+To only look at `web`, without Docker or a dev project: `cd web && npm run
+e2e:harness` (§ "Screen tests"). It runs the real schema in memory, with
+sign-in by role and no AI.
+
 ## Tests
 
 ```bash
@@ -513,12 +517,44 @@ CI runs them on Postgres 17, production's version. `db:test` needs the local
 Supabase stack (Docker); without it, replay CI's own steps on a plain Postgres
 (`db/.github/workflows/ci.yml`).
 
-`web`'s unit tests cover its libraries and route helpers, not its screens, so
-its production build is still the strongest check there (`CAL-3`):
+`web`'s unit tests cover its libraries and route helpers, not its screens. Its
+production build is still the check that runs everywhere:
 
 ```bash
 cd web && npm run typecheck && npm run lint && npm run build
 ```
+
+### Screen tests (`web/e2e`, since 2026-11-22)
+
+Playwright drives the real `web` in Chromium against the local harness
+(`web/e2e/harness`, README there): every `db` migration, the seed and RLS in an
+in-memory PGlite, a Supabase stand-in on `127.0.0.1:54399`, `next dev` on
+`localhost:3100`, and an egress guard that refuses any connection beyond
+loopback. Nothing reaches production or any other host. It needs the `db`
+repo beside `web`, so it runs from this workspace only, not in `web`'s CI.
+
+```bash
+cd web && npm run e2e
+```
+
+Playwright starts the harness when nothing listens on 3100, and reuses one
+started by hand (`npm run e2e:harness`, stopped with `npm run e2e:stop`). Every
+run first rebuilds the database (`GET /__reset`). 12 tests, about 50 s cold:
+
+| Spec | What it proves |
+| --- | --- |
+| `demo-flow` | The demo below, start to end, as the executive and the analyst of `seguros`. |
+| `roles` | Each role's menu holds exactly what it uses. «Sin acceso» answers in place on five screens. The executive never sees decision controls. |
+| `setup` | An empty company reaches «Lista para puntuar» by following its checklist's own links. |
+
+The orchestrator is not run. The harness simulates its result when an
+application is submitted (`HARNESS_SIMULATE_SCORING=1`, the default): it
+applies `processing_gate()` first and then writes what `processApplication()`
+writes. That is the documents read, a score, `manual_review`, one open case
+and the audit entries. Every piece is labelled: tier «Simulado», a narrative
+that begins «PUNTAJE SIMULADO», and `simulated: true`. Extraction, rules,
+narrative, rescoring and the playbook test are therefore not covered here.
+The real-AI version of the demo covers them.
 
 ## Before a demo
 
@@ -530,5 +566,68 @@ cd web && npm run typecheck && npm run lint && npm run build
 5. For a high-stakes presentation, move the services to `starter` for the month.
 6. Never use a real person's data, even if the prospect offers it.
 
-The script — twelve to fifteen minutes, eight beats — is in
+## Demo
+
+One script, cliente → solicitud → decisión → carta, in two versions: the
+deployed site with the real pipeline, and the local harness without AI. The
+second is `web/e2e/tests/demo-flow.spec.ts` step by step, so it is re-run on
+every `npm run e2e`. It last passed on 2026-11-22.
+
+Use invented people only. A valid DUI has a check digit: weights 9 to 2 over
+the eight digits, sum modulo 10, then `(10 - r) % 10`, as in `01234567-8`.
+
+### On the deployed site (real AI, about 12 minutes)
+
+Run it in `seguros`. It does not enforce consent, so the AI pipeline runs as
+soon as the application is sent. `medico` enforces consent and has no
+published notice, so its applications land in manual review without
+processing (Plan 2), which is a different demo. You need an executive and an
+analyst of `seguros` (§ "Staff accounts"), signed in in two browser profiles.
+
+| # | Who | Where | What to show |
+| --- | --- | --- | --- |
+| 1 | Executive | Inicio → «Registrar cliente» | Name, DUI and birth date. If the DUI already belongs to a client, the form says so before creating a duplicate. |
+| 2 | Executive | Client → «Nueva solicitud» | «Seguro de Vida — Plan Estándar». The form comes from the product. Fill the monthly income and the sum insured. |
+| 3 | Executive | Same form | Upload a DUI and a proof of income on their rows. «Enviar a puntuación» stays disabled until both are attached. |
+| 4 | Executive | Application, «Dónde está la solicitud» | Documents are read, then scored. Explain the playbook while it waits: the wait is part of the script. |
+| 5 | Analyst | Casos → the case → «Tomarlo» | Narrative, flags, rule trace and documents with what was read. Explainable, not a number. |
+| 6 | Analyst | Decision panel → note → «Pedir más información» | The case moves to «Esperando al cliente» and its deadline pauses. |
+| 7 | Executive | Inicio, «Te toca» → «Pedido del analista» | The request on the application. Write the client's answer and click «Listo, avisar al analista». |
+| 8 | Analyst | Inicio, «Te toca» → «Respuesta recibida» | The answer is in the comments. Choose «Aprobar», a reason, then confirm. |
+| 9 | Analyst | «Decisión registrada» → «Carta de decisión» | Print or save it as a PDF. Then show the history: who decided what, and when. |
+| 10 | Executive | The application | All six steps are done or in progress, and the letter is ready to print. |
+
+Optional, after step 5, from the product's page: change a rule, publish a
+version and use «Volver a puntuar». This is the product's thesis in one move.
+Once a product has scored applications, a draft is published by a second
+administrator who reviews it; before that, the starter can publish at once.
+
+**Plan B.**
+- **A service is asleep.** Warm the three services before starting (§ "Before
+  a demo").
+- **No score after about two minutes.** «Dónde está» says so. Use «Volver a
+  puntuar», and meanwhile open an already processed application.
+- **A document cannot be read.** Use «Reintentar» on its row.
+
+### On the local harness (no AI)
+
+```bash
+cd web && npm run e2e:harness
+```
+
+Sign in without a password at http://localhost:54399/__login. Use
+`?role=agent&tenant=seguros` (Pablo, executive) and
+`?role=underwriter&tenant=seguros` (Rosa, analyst), one per browser profile
+because the session cookie belongs to `localhost`. Then follow the same ten
+steps.
+
+At step 4 the score appears as soon as the application is sent: 70,
+«Simulado», with the narrative «PUNTAJE SIMULADO…». The documents show
+«Lectura simulada». Nothing at step 5 comes from a model, and the case
+assistant answers with a canned sentence.
+
+`npm run e2e -- demo-flow` runs the same ten steps unattended in about
+10 seconds against a fresh database.
+
+The older script, with the sales notes behind each beat, is
 `docs/mvp-execution-plan.md` § "Guion sugerido".

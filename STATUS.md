@@ -214,6 +214,54 @@ migration `20261122000000_answer_case_info_request.sql` is not applied**.
 - **Next.js:** the build reports that the installed version has a known
   security vulnerability. Nothing was upgraded.
 
+### Stage 2.5: the demo, run by a browser (2026-11-22)
+
+On `develop` in `web`. Not deployed. No migration.
+
+- **`web` has screen tests** (`CAL-3`, `CAL-4` in part): `npm run e2e`, 12
+  Playwright tests, about 50 s, against the local harness. The harness is now
+  in `web/e2e/harness`, no longer in a session scratchpad, and runs on Node
+  alone (it was bash plus PowerShell). Specs:
+  - `demo-flow`: cliente → solicitud → caso → pedido de información →
+    respuesta → aprobación → carta, as the executive and the analyst of
+    `seguros`.
+  - `roles`: each role's menu, «Sin acceso» on five screens, and no decision
+    controls for the executive.
+  - `setup`: an empty company reaches «Lista para puntuar» through its
+    checklist.
+- **Simulated scoring in the harness, labelled.** On submission it applies
+  `processing_gate()` first. Then it writes a score of 70, tier «Simulado»,
+  with a narrative that begins «PUNTAJE SIMULADO». It also writes the read
+  documents, the case and the audit entries, as `processApplication()` does.
+  The rule trace stays empty: no outcome is invented.
+- **Demo script** in `RUNBOOK.md` § "Demo", one table of ten steps in two
+  versions:
+  - the deployed site with real AI, run by the owner, in `seguros`, with a
+    plan B;
+  - the local harness, run by `demo-flow`.
+- **Bugs the tests caught, fixed:**
+  - An application decided by an analyst briefly read «Aprobada
+    automáticamente: no pasó por un analista» until its case loaded.
+  - «Esta solicitud es anterior a la exigencia de consentimiento» appeared in
+    a company that never required consent.
+  - One staff dialog still used «usted» («suba su foto»).
+- **Harness accounts:** an executive and an analyst of `seguros`, so the
+  business demo does not run in `medico`. `medico` enforces consent with no
+  published notice; it is the Plan 2 demo, where nothing is processed.
+- **Dependencies:** `@playwright/test` 1.61.1 and `@electric-sql/pglite`
+  0.5.15, both dev-only and pinned. The lockfile only gains their five
+  entries. A plain `npm install` had also dropped `@emnapi/core` and
+  `@emnapi/runtime`, the Linux trap in CLAUDE.md, so the lockfile was rebuilt
+  from the previous one, and `npm ci` passes. `e2e/` is in `.dockerignore`.
+- **Checks:**
+  - 12/12 e2e, three demo runs in a row and one cold run that starts and stops
+    the harness itself.
+  - 657 unit tests, typecheck, lint and the production build.
+- **Not covered:** extraction, rules, narrative, rescoring and the playbook
+  test. They need the real orchestrator: that is the deployed version of the
+  demo, which the owner runs. CI does not run the e2e, because it needs the
+  `db` repo beside `web`.
+
 ## Open
 
 In the order they should be done.

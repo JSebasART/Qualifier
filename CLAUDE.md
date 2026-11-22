@@ -307,7 +307,10 @@ entries call them `acme-life` and `bright-auto`; the UUIDs are the same.
   versions, so its names will not match the files; compare content, not names.
 - Tests: `grading-engine` and `ai-orchestrator` use vitest; `db` uses pgTAP in
   CI against real Postgres. `web` has unit tests on Node's built-in runner
-  (`npm test`) for its libraries and route helpers, but nothing renders a
-  screen or drives a browser (`CAL-3`, partly closed). It is the repo with the
-  most churn and all the business flow, so its production build is still the
-  strongest check of the screens. Counts are in RUNBOOK.md § "Tests".
+  (`npm test`) for its libraries and route helpers, and since 2026-11-22
+  Playwright screen tests (`npm run e2e`, `CAL-3`) that drive Chromium
+  against the local harness in `web/e2e/harness`: the real schema in an
+  in-memory PGlite, no network beyond loopback, simulated scoring labelled as
+  such. They need the `db` repo beside `web`, so they run from this workspace,
+  not in CI, where the production build is still the check of the screens.
+  Counts are in RUNBOOK.md § "Tests".
