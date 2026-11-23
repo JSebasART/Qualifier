@@ -60,6 +60,8 @@ enforcement on in both tenants; 0 integration destinations.
 - db: 45 pgTAP suites in the local replay, including three attacker suites.
 - ai-orchestrator: 1,379 tests. grading-engine: 299 tests.
 - web: 622 unit tests, typecheck, lint and the production build.
+- On `develop` (2026-11-23, not deployed): db 47 suites / 3,444 assertions;
+  web 663 unit tests and 24 Playwright screen tests. See "Closing stages 1–3".
 
 ## What each plan added
 
@@ -294,6 +296,101 @@ removed from the database.
   and the build.
 - **Left as is:** the default staff confidentiality text says «usted». It is
   a formal document stored as data, and the administrator edits it.
+
+### Closing stages 1–3 (2026-11-23)
+
+**Where the work is.** All of it is committed on `develop` in `db`, `web` and
+`docs`, plus the umbrella's `main`. **Nothing is pushed, deployed or
+promoted.**
+
+| Repo | Commits | Ahead of `origin/develop` |
+| --- | --- | --- |
+| `db` | `bb7c7e2`, `245212d` | 2 |
+| `web` | `150ffe2`, `155cad0`, `3677afd`, `c23e2a7`, `b13014b` | 5 |
+| `docs` | `c785918`, `e4962ab`, `e49ddda`, `e782d95`, `159e072` | 5 |
+| umbrella `main` | STATUS, RUNBOOK and the CLAUDE.md line on tests | 5 ahead of `origin/main` |
+
+**Evidence, 2026-11-23, on those commits:**
+- db: 47 pgTAP suites, 3,444 assertions, all passing in the local PGlite
+  replay of CI. They include `tenant_setup_status_test` (20) and
+  `answer_case_info_request_test` (19). The two suites that failed in earlier
+  runs, `crm_retention_files_test` and `crm_connectors_test`, passed this
+  time. The earlier failure fits a weekend date: business days.
+- web:
+  - 663 unit tests, typecheck and lint;
+  - 24 Playwright tests, from a cold start that starts and stops the harness:
+    the demo flow, roles, setup and privacy;
+  - the production build.
+- `graphify update .` was run after the last change.
+
+**Security review** of every change in stages 1 to 3:
+- `answer_case_info_request()` is `security definer` with
+  `search_path = public`, and its role check is wrapped in `coalesce` against
+  a NULL role.
+  - Another company's case reads as `not_found`. The case row is locked
+    before the transition. It runs only from `waiting_on_applicant`.
+  - A note is capped at 2,000 characters and stored as text; React escapes it
+    on screen.
+  - Rescoring still goes through `processing_gate()`.
+  - Execute is revoked from `public` and `anon`.
+- `tenant_setup_status()` is `security invoker`, so RLS still applies. Only a
+  superadmin, or an administrator of that company, may call it, with the same
+  NULL guard. Execute is revoked from `anon`.
+- web: no new API route, no new use of the service-role client, no
+  `dangerouslySetInnerHTML` and no browser storage. Every change to API
+  routes and the service client is wording only.
+  - The privacy reorganisation moves screens. Every write still goes through
+    the same database functions.
+  - The retired routes redirect (307) and render nothing.
+- The local harness is committed under `web/e2e/harness`:
+  - its JWT secret is local-only, so its tokens mean nothing to Supabase;
+  - it listens on 127.0.0.1 only, behind an egress guard;
+  - `/__signin` and `/__simulate/score` exist only there;
+  - `e2e/` is in `.dockerignore`, so none of it reaches the image.
+- **One finding, not fixed:** the build reports that Next.js 16.4.3 has a
+  known security vulnerability. Upgrade it on its own, and prove the lockfile
+  with an image build (CLAUDE.md, Windows lockfile trap).
+- **Fixed in this closing:** RUNBOOK's deployed demo said `seguros` does not
+  enforce consent. That is true only in the harness; production enforces it in
+  both tenants. The deployed script now starts with a published notice and
+  the client's consent (step 1b). Without them, the demo application would
+  land in manual review without analysis.
+
+**To ship it, in order, only when the owner asks:**
+1. Push `develop` in `db`, `web` and `docs`.
+2. Rehearse migrations `20261121000000_tenant_setup_status` and
+   `20261122000000_answer_case_info_request` on the development project, then
+   on production, in a rolled-back transaction. Then apply them with the md5
+   guard (RUNBOOK.md § "Apply a migration").
+3. Promote `db`, then `web` (RUNBOOK.md § "Promote develop to main"). `web`
+   calls both functions: deployed before them, the setup checklist and
+   «Listo, avisar al analista» fail.
+4. The owner runs the deployed demo (RUNBOOK.md § "Demo") with real AI. It
+   covers what the harness cannot.
+
+**Left out of these stages**, each with where it was found:
+- Not verified against the real pipeline:
+  - extraction, rules and narrative;
+  - the rescore after an answered request that brings a new document;
+  - the playbook test and the backtest before publishing.
+
+  The harness simulates scoring, so step 4 of the deployed demo covers these.
+- `npm run e2e` is not in CI: it needs the `db` repo beside `web` (`CAL-3`).
+- «Faltan por adjuntar» on «Dónde está» also covers a document that is
+  attached but read with no fields, or not yet accepted. The wording sends the
+  executive to look for a file that is there. Found in the stage 2.5 walk.
+- The case queue shows a due date («Vence») on resolved cases. Found in the
+  stage 2.5 walk.
+- A second client with the same DUI is warned about, not blocked. The
+  database has no uniqueness rule, and existing data has not been checked for
+  duplicates (stage 2).
+- The default staff confidentiality text says «usted». It is a formal
+  document stored as data, which the administrator edits (stage 3).
+- The harness does not evaluate Storage RLS, MFA enrolment or WhatsApp. Those
+  are only covered by production use (`web/e2e/harness/README.md`).
+- After deployment, check «Puesta en marcha» in both production tenants. A
+  company that enforces consent with no published notice shows as not ready.
+  That is correct, and it is how `medico` looks in the harness.
 
 ## Open
 

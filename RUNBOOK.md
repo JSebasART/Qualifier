@@ -579,15 +579,25 @@ the eight digits, sum modulo 10, then `(10 - r) % 10`, as in `01234567-8`.
 
 ### On the deployed site (real AI, about 12 minutes)
 
-Run it in `seguros`. It does not enforce consent, so the AI pipeline runs as
-soon as the application is sent. `medico` enforces consent and has no
-published notice, so its applications land in manual review without
-processing (Plan 2), which is a different demo. You need an executive and an
-analyst of `seguros` (§ "Staff accounts"), signed in in two browser profiles.
+Run it in `seguros`, with an executive and an analyst of `seguros` (§ "Staff
+accounts") signed in in two browser profiles.
+
+**Consent first.** Production enforces consent in both tenants (STATUS.md §
+"Database"). An application is analysed by AI only if its client consented to
+`ai_processing` and `international_processing`. Without that consent it lands
+in manual review without analysis (Plan 2, `processing_gate()`). Before the
+demo:
+- An administrator checks that Privacidad → Aviso shows a published version.
+  Without one, no consent link can be sent.
+- During the demo, step 1b collects the consent. Use an e-mail address you
+  control.
+
+The local harness differs here: its `seguros` does not enforce consent.
 
 | # | Who | Where | What to show |
 | --- | --- | --- | --- |
 | 1 | Executive | Inicio → «Registrar cliente» | Name, DUI and birth date. If the DUI already belongs to a client, the form says so before creating a duplicate. |
+| 1b | Executive, then the client | Client → «Enviar consentimiento» | The link arrives by e-mail. The client authorises the analysis and the processing abroad, and the client's page then shows them «Otorgado». |
 | 2 | Executive | Client → «Nueva solicitud» | «Seguro de Vida — Plan Estándar». The form comes from the product. Fill the monthly income and the sum insured. |
 | 3 | Executive | Same form | Upload a DUI and a proof of income on their rows. «Enviar a puntuación» stays disabled until both are attached. |
 | 4 | Executive | Application, «Dónde está la solicitud» | Documents are read, then scored. Explain the playbook while it waits: the wait is part of the script. |
@@ -620,14 +630,14 @@ Sign in without a password at http://localhost:54399/__login. Use
 `?role=agent&tenant=seguros` (Pablo, executive) and
 `?role=underwriter&tenant=seguros` (Rosa, analyst), one per browser profile
 because the session cookie belongs to `localhost`. Then follow the same ten
-steps.
+steps, without 1b.
 
 At step 4 the score appears as soon as the application is sent: 70,
 «Simulado», with the narrative «PUNTAJE SIMULADO…». The documents show
 «Lectura simulada». Nothing at step 5 comes from a model, and the case
 assistant answers with a canned sentence.
 
-`npm run e2e -- demo-flow` runs the same ten steps unattended in about
+`npm run e2e -- demo-flow` runs those ten steps unattended in about
 10 seconds against a fresh database.
 
 The older script, with the sales notes behind each beat, is
