@@ -1,4 +1,4 @@
-# Status — verified 2026-11-15
+# Status — verified 2026-11-24
 
 One snapshot of what is true now. Until 2026-11-15 this file was a dated log
 of every deploy since 2026-09-06 (1,300 lines). That log is in git history:
@@ -6,7 +6,8 @@ of every deploy since 2026-09-06 (1,300 lines). That log is in git history:
 
 ## Headline
 
-**Plans 1–4b are in production, built for a demo.** The product reads and
+**Plans 1–4b and system coherence stages 1–3 are in production, built for a
+demo.** The product reads and
 judges a client's documents, consolidates everything known about the client
 into one profile with provenance, enforces El Salvador's data-protection law
 (LPDP) in the database, and sends the profile to a CRM. There is no paying
@@ -17,24 +18,24 @@ data.
 
 | Service | Render id | Deployed commit (`main`) |
 | --- | --- | --- |
-| `qualifier-web` | `srv-da0nst5bedkc73b76bc0` | `5012156` |
+| `qualifier-web` | `srv-da0nst5bedkc73b76bc0` | `b13014b` (2026-11-24) |
 | `qualifier-ai-orchestrator` | `srv-da0n7dlbedkc73b5lg8g` | `5c9fc1f`, embedded worker |
 | `qualifier-grading-engine` | `srv-da0n6ak9v7es739oo1eg` | `cc04cbd` |
 
-`db` is at `23ddcb5` and `docs` at `9cdd3d9`. In every repo `develop` equals
+`db` is at `245212d` and `docs` at `159e072`. In every repo `develop` equals
 `main` equals the umbrella's pin. All three services are on Render's free
 plan: they sleep after 15 idle minutes, so warm them before a demo
 (RUNBOOK.md).
 
-Last checked 2026-11-15 ~15:40 UTC: the orchestrator booted clean, web serves
-the Spanish build and redirects to sign-in, `/health` answers 200, and no
-service logged an error.
+Last checked 2026-11-24 ~02:40 UTC, after web's deploy: web booted clean and
+serves the Spanish sign-in, signed-out routes redirect to it, both services'
+`/health` answer 200, and `/health/queue` is `ok` with nothing waiting.
 
 ## Database
 
 | Project | Ref | Ledger rows |
 | --- | --- | --- |
-| Production | `jskuoazhcgfyetxrmxyi` | 50 |
+| Production | `jskuoazhcgfyetxrmxyi` | 52 |
 | Development | `vtcrbrajexbsberrqwvo` | 63 |
 
 Every migration since Plan 1 was replayed locally, rehearsed in a rolled-back
@@ -60,7 +61,7 @@ enforcement on in both tenants; 0 integration destinations.
 - db: 45 pgTAP suites in the local replay, including three attacker suites.
 - ai-orchestrator: 1,379 tests. grading-engine: 299 tests.
 - web: 622 unit tests, typecheck, lint and the production build.
-- On `develop` (2026-11-23, not deployed): db 47 suites / 3,444 assertions;
+- Stages 1–3 (2026-11-23, deployed 2026-11-24): db 47 suites / 3,444 assertions;
   web 663 unit tests and 24 Playwright screen tests. See "Closing stages 1–3".
 
 ## What each plan added
@@ -77,11 +78,11 @@ enforcement on in both tenants; 0 integration destinations.
 Design records: [`plans/`](plans/README.md). Integration guide:
 `docs/integrations.md`.
 
-## In progress: system coherence, stage 1 (2026-11-21)
+## System coherence, stage 1 (2026-11-21)
 
-This work is on `develop` in `db` and `web`. It is **not on `main`, not
-deployed, and its migration is not applied** to either Supabase project. The
-goal is to connect the configuration screens, not to add features. A company
+Stages 1 to 3 were deployed on 2026-11-24 (see "Closing stages 1–3",
+"Shipped"). The notes below say "not deployed" as of when they were written.
+The goal is to connect the configuration screens, not to add features. A company
 now shows what it still needs before it can score an application, and each
 missing item links to where it is fixed.
 
@@ -299,9 +300,29 @@ removed from the database.
 
 ### Closing stages 1–3 (2026-11-23)
 
-**Where the work is.** All of it is committed on `develop` in `db`, `web` and
-`docs`, plus the umbrella's `main`. **Nothing is pushed, deployed or
-promoted.**
+**Shipped 2026-11-24 (~02:30 UTC).**
+- **Migrations, production:** `tenant_setup_status` and
+  `answer_case_info_request` were rehearsed in one rolled-back transaction
+  with both new pgTAP suites: 39 of 39 assertions passed, and no
+  security-definer function is executable by `anon`. Then each was applied
+  with the md5 guard. The ledger has 52 rows. The security advisor lists
+  `answer_case_info_request` with the other staff RPCs that are
+  `SECURITY DEFINER` and executable by `authenticated`, by design.
+- **Not on dev:** `qualifier-dev` was paused, so the rehearsal ran on
+  production only. Dev's ledger still lacks both migrations.
+- **Code:** `docs`, `db` and `web` were pushed on `develop` and
+  fast-forwarded to `main`. web `b13014b` is live; grading-engine and the
+  orchestrator did not change.
+- **«Puesta en marcha» in production:** both `seguros` and `medico` read
+  *not ready*. Every product is ready; the one failing check is `notice`.
+  Consent is enforced in both and neither has a published privacy notice.
+  This is the owner-checklist item under "Open" below, and the new screen now
+  shows it.
+- **Not verified:** the signed-in screens on the deployed site, and the
+  deployed demo with real AI (step 4 below).
+
+**Where the work was before shipping.** All of it was committed on `develop`
+in `db`, `web` and `docs`, plus the umbrella's `main`:
 
 | Repo | Commits | Ahead of `origin/develop` |
 | --- | --- | --- |
@@ -356,7 +377,7 @@ promoted.**
   the client's consent (step 1b). Without them, the demo application would
   land in manual review without analysis.
 
-**To ship it, in order, only when the owner asks:**
+**The ship plan as written (steps 1 to 3 done 2026-11-24; step 4 is the owner's):**
 1. Push `develop` in `db`, `web` and `docs`.
 2. Rehearse migrations `20261121000000_tenant_setup_status` and
    `20261122000000_answer_case_info_request` on the development project, then
