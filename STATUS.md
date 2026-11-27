@@ -74,6 +74,7 @@ enforcement on in both tenants; 0 integration destinations.
 | 3. Client data | 2026-11-13 | Facts with source and date, survivorship profile with conflicts, enrichment and employer catalogue, transcription, full-text and semantic search, segments, dashboards, pseudonymized analytics replica |
 | 4. CRM export | 2026-11-15 | `integration_payload()`, event outbox, signed webhooks, public API v1, CSV/XLSX CRM templates, propagation of erasures and restrictions |
 | 4b. Native connectors | 2026-11-15 | HubSpot, Dynamics 365 and Odoo with wizard and versioned mappings, «CRM simulado», retention deletes the CRM copy |
+| 5. Intake, letters, repeated facts | not deployed | One intake area sorted into documents, files normalized to JPEG/PDF, resumable uploads, per-company letter sending, field rules against repeated facts. See "Plan 5" |
 
 Design records: [`plans/`](plans/README.md). Integration guide:
 `docs/integrations.md`.
@@ -412,6 +413,90 @@ in `db`, `web` and `docs`, plus the umbrella's `main`:
 - After deployment, check «Puesta en marcha» in both production tenants. A
   company that enforces consent with no published notice shows as not ready.
   That is correct, and it is how `medico` looks in the harness.
+
+## Plan 5: intake, letters, repeated facts (2026-11-24)
+
+**Committed on `develop`, not pushed, not deployed: `db` `9422e8e`,
+`ai-orchestrator` `b321368`, `web` `cd2e284`, `docs` `dcaa6d6`. Migration
+`20261124000100` is applied nowhere.**
+Six changes the owner asked for. Design record:
+[`plans/05-ingreso-cartas-datos.md`](plans/05-ingreso-cartas-datos.md).
+
+- **One intake area.** Staff drop every file at once. The orchestrator's new
+  classifier says which pages form which document and of which type, and the
+  service then cuts and joins the files. Examples: a DUI in two photos becomes
+  one PDF; a PDF holding three documents becomes three. A type chosen at upload
+  joins everything under it with no model call. The service writes the result
+  through `materialize_document_batch()`. A document is still one row and one
+  object, so erasure, retention and deletion are unchanged.
+- **One format.** In the browser, every picture (HEIC, TIFF, BMP, AVIF, .jfif,
+  …) becomes one JPEG of at most 2400 px and under 4.5 MB. A PDF stays as it is,
+  up to 20 MB (the bucket limit goes from 5 MB to 20 MB). Stored names are
+  neutral (`documento.jpg`); the original's name, size and SHA-256 are kept in
+  `documents.origin`.
+- **Progress and resuming.**
+  - A bar per file and one for the whole drop.
+  - Pending files wait in IndexedDB: 24 h at most, deleted on upload, on
+    «Descartar» and on sign-out.
+  - A failed connection is retried when the browser is back online.
+  - «Reanudar» offers the files again after a reload.
+- **Decision letters per company.** Configuración › «Cartas de decisión»: off,
+  manual or automatic; which outcomes; e-mail and/or WhatsApp; summary or full
+  letter; signature. Sending cannot be turned on without the legal-review
+  confirmation, which the database also enforces. Letters go through the
+  existing outbox. The orchestrator writes them with the printed letter's
+  wording and re-checks the client's processing state when sending. The letter
+  page shows what was sent and has «Enviar carta».
+- **Fewer repeated facts.** `client_field_rules` maps, drops-when-known or
+  drops document fields that repeat the profile: `sex`/`gender` → the new
+  `identity.sex`; a lab's `patient_name`; every `issue_date`; MRZ lines. An extra
+  that repeats a value of the same reading is dropped too. The migration
+  re-derives existing facts once, and the extraction prompt asks for fewer
+  repeats. «Historial» shows only when there is more than one value.
+- **Decision cue.** The chosen outcome gets its colour, a ring, a check, and a
+  line «Vas a registrar: …»; the others are dimmed.
+
+**Evidence, 2026-11-24, on the working trees:**
+- **db**: 48 of 49 pgTAP suites pass in the local PGlite replay, including the
+  new `document_intake_letters_test.sql` (49 assertions, attacker cases
+  first). The one failing suite is `crm_retention_files_test` (52/54), which
+  fails the same way without this migration (business days).
+- **ai-orchestrator**: 1,410 tests and the typecheck. New `pdf-lib` 1.17.1.
+  The lockfile only gained its five entries.
+- **web**:
+  - 683 unit tests, typecheck, lint and the production build;
+  - 27 Playwright screen tests, including the new `intake.spec.ts`: a
+    two-file drop, a cut connection retried and resumed after a reload, the
+    letter settings, and the blob: worker the HEIC decoder needs. The
+    harness simulates the sorting, labelled as such.
+  - New `heic-to` 1.6.7 and `utif` 3.1.0. `npm install` dropped
+    `@emnapi/core` and `@emnapi/runtime` again (CLAUDE.md, the Windows
+    lockfile trap), so the lockfile was rebuilt from the previous one plus
+    the three new entries. `npm ci --dry-run` passes.
+  - The CSP gains `worker-src 'self' blob:`. Without it the HEIC decoder's
+    worker is blocked, which a screen test now proves.
+
+**Not verified:**
+- the classifier on real documents;
+- pdf-lib on real scans;
+- a real HEIC or TIFF photo in a browser;
+- a letter actually e-mailed (`MAIL_API_KEY`/`MAIL_FROM` on the orchestrator);
+- the image build of either lockfile.
+
+**To ship, in order:**
+1. Push `develop` in `db`, `ai-orchestrator`, `web` and `docs` (committed
+   2026-11-24).
+2. Rehearse the migration on dev, then production, in a rolled-back
+   transaction, and apply it with the md5 guard. It re-derives production's
+   facts once (`apply_client_field_rules`).
+3. Promote `db`, then `ai-orchestrator`, then `web`. web's intake calls the
+   orchestrator's new route; before that, a batch waits for the sweep.
+
+**Open questions for the owner:**
+- `heic-to` is LGPL-3.0, loaded unmodified as its own chunk. Legal should
+  confirm that is acceptable.
+- The letter template still carries «requiere revisión legal». The new
+  setting asks for that confirmation explicitly.
 
 ## Open
 

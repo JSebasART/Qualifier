@@ -15,6 +15,7 @@ behind a piece. The original requests and the execution records
 | 3. Client data (`DAT`) | Facts with provenance, the consolidated profile, enrichment, search, segments, the analytics replica | [`03-design.md`](03-design.md) |
 | 4. CRM export (`CRM`), generic layer | One payload builder, signed webhooks, public API v1, CRM file exports, erasure propagation | [`04-design.md`](04-design.md) |
 | 4b. Native CRM connectors | HubSpot, Dynamics 365, Odoo, the mapping editor, «CRM simulado», retention propagation | [`04b-design.md`](04b-design.md) |
+| 5. Intake, letters, repeated facts (2026-11-24, not deployed) | One intake area the service sorts into documents, files normalized to JPEG/PDF, resumable uploads, per-company letter sending, field rules against repeated facts | [`05-ingreso-cartas-datos.md`](05-ingreso-cartas-datos.md) |
 
 ## Why this order
 
