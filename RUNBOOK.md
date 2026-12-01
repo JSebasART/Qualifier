@@ -536,15 +536,14 @@ cd db && npm run db:test
 cd web && npm test
 ```
 
-As of 2026-11-08, on the `develop` working trees with Plan 1's `DOC-2` to
-`DOC-9` (not yet committed):
+As of 2026-12-01, release 0.1 (`release-0.1` in every repo):
 
 | Repo | Tests |
 | --- | --- |
 | grading-engine | 299 |
-| ai-orchestrator | 495 |
-| `web` | 372 unit tests |
-| `db` | 808 pgTAP assertions in 21 suites (replayed in PGlite) |
+| ai-orchestrator | 1,416 |
+| `web` | 689 unit tests, 28 screen tests |
+| `db` | 3,511 pgTAP assertions in 49 files (`local\qualifier.ps1 test`, against the local Supabase stack) |
 
 `db`'s suites cover:
 - read isolation and write authorization;
@@ -580,7 +579,7 @@ cd web && npm run e2e
 
 Playwright starts the harness when nothing listens on 3100, and reuses one
 started by hand (`npm run e2e:harness`, stopped with `npm run e2e:stop`). Every
-run first rebuilds the database (`GET /__reset`). 24 tests, about 75 s:
+run first rebuilds the database (`GET /__reset`). 28 tests, about 100 s:
 
 | Spec | What it proves |
 | --- | --- |
@@ -588,6 +587,8 @@ run first rebuilds the database (`GET /__reset`). 24 tests, about 75 s:
 | `roles` | Each role's menu holds exactly what it uses. «Sin acceso» answers in place on five screens. The executive never sees decision controls. |
 | `setup` | An empty company reaches «Lista para puntuar» by following its checklist's own links. |
 | `privacy` | The seven privacy tabs by role. Each retired tab's content is in its new home, and its old address redirects there. Saving one part of the privacy settings leaves the others alone. |
+| `intake` | Plan 5's single intake area: a drop is uploaded, sorted (simulated) and listed, and the HEIC decoder's Worker may start under the CSP; an upload cut off by the network is retried and offered again after a reload; letters are turned on only after the legal review. |
+| `beta-0.1` | «Registrar cliente» refuses a DUI whose check digit fails and takes a valid one (QA 2026-11-30, persona F03). |
 
 The orchestrator is not run. The harness simulates its result when an
 application is submitted (`HARNESS_SIMULATE_SCORING=1`, the default): it

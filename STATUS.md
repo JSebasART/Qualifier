@@ -1,4 +1,4 @@
-# Status — verified 2026-11-29
+# Status — verified 2026-12-01
 
 One snapshot of what is true now. Until 2026-11-15 this file was a dated log
 of every deploy since 2026-09-06 (1,300 lines). That log is in git history:
@@ -13,6 +13,25 @@ into one profile with provenance, enforces El Salvador's data-protection law
 (LPDP) in the database, and sends the profile to a CRM. There is no paying
 customer and no real applicant data yet; the two tenants hold demo and QA
 data.
+
+## Release 0.1, the first complete beta (2026-12-01)
+
+Tag `release-0.1` in all six repos, on `main`. In each submodule `main` was
+fast-forwarded to `develop`, and the umbrella pins those commits:
+
+| Repo | Commit |
+| --- | --- |
+| web | `a13651e` |
+| ai-orchestrator | `1fdb65b` |
+| db | `5d4cf4b` |
+| grading-engine | `cc04cbd` |
+| docs | `dcaa6d6` |
+
+[`RELEASE-0.1.md`](RELEASE-0.1.md) has what is in it, how it was checked,
+and the known issues.
+- **Not deployed and not pushed:** GitHub is still suspended. It runs
+  locally with `local\qualifier.ps1 up`.
+- **Production's database already has its schema.**
 
 ## GitHub suspended: nothing can be promoted (2026-11-29)
 
@@ -91,6 +110,65 @@ exited 0 in about 6 minutes.
   - The suite still skips `plan5_only` personas when every file lacks a
     type, because production has no intake area. B01 was driven by a
     scratch script instead.
+- **The full QA suite against the local stack, 2026-11-30**
+  (`qa/2026-11-26-suite/runs/2026-11-30-local/`: `resultados-*.md`, the
+  scripts, `ui-log.json`).
+  - **Setup.**
+    - The local database was reset, then given production's configuration,
+      read through the connector: the 9 published playbooks (md5-identical),
+      the 3 products that differed, and consent enforcement.
+    - Files were regenerated `--as-of 2026-11-30`.
+    - Privacy testing mode was on in both tenants, and off for V01.
+    - The run cost about USD 4.20 over 237 model calls.
+  - **Personas: 48 of 49 run.** V02 needs a limitation request executed in
+    Privacidad by hand.
+    - 29 match MATRIX on decision, rule trace and rule score.
+    - 11 fraud personas were blocked as intended, their forged document
+      flagged and not counted: F01, F04, F05, F10, F13, F15, F16, F17, F19,
+      F20 and F21. F21 was blocked by its own expired DUI, so the brother's
+      constancia was never checked.
+    - V01's documents were never read: the consent gate held.
+    - R07 was blocked by outdated documents, as expected.
+    - B01's single PDF was cut into its four documents and scored 82.5
+      Estándar, exactly as MATRIX says.
+  - **File cases: 46.**
+    - All 15 image encodings were converted to JPEG and read.
+    - The ten refusals show their Spanish message: PNG or HTML posing as
+      PDF, SVG, an empty file, DOCX/XLSX/TXT/ZIP, a 25 MB PDF and a 48 MB
+      photo.
+    - HEIC was not generated (`pillow-heif` is missing).
+    - **20 cases were uploaded but not read**: the Anthropic credit ran out
+      at 23:51 (from application N.º 68).
+  - **Found** (1–3 fixed on 2026-12-01 for release 0.1, checked live on the
+    local stack):
+    1. **Fixed (`web` `a13651e`): a multi-page TIFF lost every page after
+       the first in a typed row.** `new-application-form.tsx` kept
+       `added[0]`. H05's constancia was flagged as incomplete, and file case
+       21 lost its page too. The pages now go as one batch of the row's type,
+       which the service joins into one PDF.
+    2. **Fixed (`web` `a13651e`): «Registrar cliente» accepted a DUI whose
+       check digit fails.** F03's `00413792-5` was stored. ClientForm now
+       refuses a new or changed number that does not check.
+    3. **Fixed (`ai-orchestrator` `1fdb65b`): running out of API credit
+       rejected documents for good.** The API answers `400
+       invalid_request_error`, which `extract.ts` (and `classify.ts`) treated
+       as a defect of the document. It is now retried like a bad key, and
+       shown in `/health/queue`.
+    4. **False tamper flags on honest documents** block scoring. Any entry
+       in `tamper_flags` fails `sys_tamper`.
+       - H06 and R05: the suite drew the DUI address past the card's edge.
+         The generator is fixed (`qa` `1aa5388`).
+       - R09: the agent's own amortization arithmetic was wrong (the printed
+         USD 37,025.35 is right). Open, in RELEASE-0.1.md's known issues.
+    5. **Missed (open):** F03's altered birth date and F18's swapped photo
+       (AI scores 97 and 100, no flag).
+    6. **Differences from MATRIX that are not defects:**
+       - F07b declined: the same-file link and three high mismatches gave
+         an AI score of 0.
+       - H07 was saved as a draft: the form will not send without lab
+         results.
+       - The «Otro documento» row took all 21 photos, because the
+         20-per-drop cap applies only to the intake area.
 - **Found on that run:**
   - Supabase's ports listen on all interfaces. Windows Firewall blocks them
     today (Public profile, no Docker rule). `local/README.md` gives the
@@ -105,10 +183,11 @@ exited 0 in about 6 minutes.
 | `qualifier-ai-orchestrator` | `srv-da0n7dlbedkc73b5lg8g` | `5c9fc1f`, embedded worker |
 | `qualifier-grading-engine` | `srv-da0n6ak9v7es739oo1eg` | `cc04cbd` |
 
-`db` is at `245212d` and `docs` at `159e072`. In every repo `develop` equals
-`main` equals the umbrella's pin. All three services are on Render's free
-plan: they sleep after 15 idle minutes, so warm them before a demo
-(RUNBOOK.md).
+This table is what Render runs, older than release 0.1. Since 2026-12-01
+each repo's local `main` and the umbrella's pins are at `release-0.1` (see
+"Release 0.1" above). They are not pushed while GitHub is suspended. All
+three services are on Render's free plan: they sleep after 15 idle minutes,
+so warm them before a demo (RUNBOOK.md).
 
 Last checked 2026-11-24 ~02:40 UTC, after web's deploy: web booted clean and
 serves the Spanish sign-in, signed-out routes redirect to it, both services'
