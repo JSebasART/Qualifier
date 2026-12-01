@@ -1,0 +1,1740 @@
+[
+  {
+    "index": 0,
+    "file": "formatos/dui-frente.png",
+    "what": "Baseline: L01's DUI front, PNG",
+    "expect_plan5": "Converted to JPEG",
+    "check": "Read like the PNG baseline: same name, number and dates",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente.png"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 53 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "360b8ba0-fea1-4461-990b-c2284d5f0217",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/png>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "file": "formatos/dui-frente.jpg",
+    "what": "JPEG",
+    "expect_plan5": "Re-encoded JPEG ≤ 2400 px",
+    "check": "Read like the PNG baseline: same name, number and dates",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente.jpg"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 54 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "082ec881-471e-4a20-b49f-def3bf327be5",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "file": "formatos/dui-frente-progresiva.jpeg",
+    "what": "Progressive JPEG, .jpeg extension",
+    "expect_plan5": "Re-encoded",
+    "check": "Read like the PNG baseline: same name, number and dates",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente-progresiva.jpeg"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 55 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "6b174895-6c90-46b0-b975-7384ca5f043d",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "file": "formatos/dui-frente.jfif",
+    "what": "JPEG named .jfif (WhatsApp, old Windows)",
+    "expect_plan5": "Accepted as image",
+    "check": "Read like the PNG baseline: same name, number and dates",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente.jfif"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 56 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "87dfb380-bc56-4d53-8869-4c0443bd4707",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "file": "formatos/dui-frente.pjpeg",
+    "what": "JPEG named .pjpeg",
+    "expect_plan5": "Accepted as image",
+    "check": "Read like the PNG baseline: same name, number and dates",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente.pjpeg"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 57 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "ce3a529c-964f-4f12-9c5c-9ce9cecdc83f",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "file": "formatos/dui-frente.gif",
+    "what": "GIF, 256 colours",
+    "expect_plan5": "Converted to JPEG",
+    "check": "Read like the PNG baseline: same name, number and dates (palette loss is fine)",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente.gif"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 58 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "6645b6b0-bca5-4ab1-9cd6-436b95449bac",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/gif>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "file": "formatos/dui-animado-frente-y-reverso.gif",
+    "what": "Animated GIF: frame 1 front, frame 2 back",
+    "expect_plan5": "Converted to JPEG: only the first frame survives",
+    "check": "Whether the back (address, profession) is read or silently lost. Losing it is the likely result; it should at least not be read as both sides",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-animado-frente-y-reverso.gif"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 59 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "9334f268-231e-4b4c-ac5a-7d7b4638b36f",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/gif>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "file": "formatos/dui-frente.webp",
+    "what": "WebP",
+    "expect_plan5": "Converted to JPEG",
+    "check": "Read like the PNG baseline: same name, number and dates",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente.webp"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 60 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "d41d72ce-aa43-4d2b-bc83-52a3ad053a10",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/webp>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "file": "formatos/dui-frente.bmp",
+    "what": "BMP (Windows)",
+    "expect_plan5": "Converted to JPEG",
+    "check": "Read like the PNG baseline: same name, number and dates",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente.bmp"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 61 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "6bfd125e-2e5f-49e0-948e-f885a015cbf4",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/bmp>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "file": "formatos/dui-frente.tif",
+    "what": "TIFF, one page (scanner)",
+    "expect_plan5": "Decoded by utif, converted to JPEG",
+    "check": "Read like the PNG baseline: same name, number and dates",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente.tif"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 62 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "58ed6e35-d653-45a0-b695-99ce8c521006",
+      "status": "submitted"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/tiff>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "file": "formatos/dui-frente.avif",
+    "what": "AVIF",
+    "expect_plan5": "Converted to JPEG where the browser decodes AVIF",
+    "check": "Read like the PNG baseline: same name, number and dates",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente.avif"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 63 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "3cd9fc21-abd1-4be7-b69c-94382e886582",
+      "status": "submitted"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/avif>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "file": "formatos/dui-frente.heic",
+    "what": "HEIC (iPhone)",
+    "expect_plan5": "Decoded by heic-to in a blob: worker, converted to JPEG",
+    "check": "Read like the PNG baseline: same name, number and dates. Written only when pillow-heif is installed",
+    "ui": {
+      "skipped": "not generated: dui-frente.heic",
+      "said": ""
+    },
+    "application": null,
+    "tested_docs": []
+  },
+  {
+    "index": 12,
+    "file": "formatos/dui-frente-cmyk.jpg",
+    "what": "CMYK JPEG (print workflow)",
+    "expect_plan5": "Re-encoded as RGB JPEG",
+    "check": "Colours not inverted, model call not refused",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente-cmyk.jpg"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 64 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "c7d42b9b-2665-4188-879f-78834e93e1b4",
+      "status": "submitted"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "file": "formatos/dui-frente-16bit.png",
+    "what": "16-bit greyscale PNG",
+    "expect_plan5": "Converted to JPEG",
+    "check": "Read like the PNG baseline: same name, number and dates",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente-16bit.png"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 65 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "28984a6b-f1ee-44e8-8a35-355600a9fd1b",
+      "status": "submitted"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/png>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "file": "formatos/dui-frente-transparente.png",
+    "what": "PNG with a transparent surround",
+    "expect_plan5": "Converted to JPEG on white",
+    "check": "Plan 5 must paint the transparency white, not black (normalize-file.ts)",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente-transparente.png"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 66 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "acb0b856-c8e4-44e7-b7c1-f346d7ac9987",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/png>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "file": "formatos/dui-frente-rotada-exif.jpg",
+    "what": "Pixels sideways, EXIF Orientation 6",
+    "expect_plan5": "Orientation applied before re-encoding",
+    "check": "Shown upright in the preview; read correctly",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente-rotada-exif.jpg"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 67 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "0c58a77b-8a7c-4264-b67a-72e54da5ac74",
+      "status": "submitted"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "extracted",
+        "outcome": "accepted",
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": []
+      }
+    ]
+  },
+  {
+    "index": 16,
+    "file": "formatos/dui-frente-con-gps.jpg",
+    "what": "Photo with EXIF GPS position, camera and author",
+    "expect_plan5": "Re-encoded through a canvas: EXIF dropped",
+    "check": "Download the stored file and check its EXIF: on Plan 5 there must be no GPS block (privacy)",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-frente-con-gps.jpg"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 68 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "379ede11-525f-4670-9da4-efd03b472a3a",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 17,
+    "file": "formatos/dui-diminuta.png",
+    "what": "120 × 76 px",
+    "expect_plan5": "Accepted, tiny",
+    "check": "Legibility `unreadable` → flagged; no invented values",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-diminuta.png"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 69 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "6350bd38-f24f-44d1-98a2-83cc205cd7f5",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/png>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 18,
+    "file": "formatos/dui-ambos-lados.pdf",
+    "what": "Both sides on one page, image-only PDF",
+    "expect_plan5": "Kept as PDF",
+    "check": "Both sides read (address and profession from the back)",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "dui-ambos-lados.pdf"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 70 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "ca1d9531-58a9-46d4-8c7e-c206d3b2c552",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "pdf",
+        "pages": 1,
+        "origin": [
+          "application/pdf"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 19,
+    "file": "formatos/constancia-vectorial.pdf",
+    "what": "L01's constancia, text PDF (same bytes as hers)",
+    "expect_plan5": "Kept as PDF",
+    "check": "Income 3,200 read",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "constancia-vectorial.pdf"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 71 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "7ccd1773-1bc3-41a7-ae29-225d6d60f1ef",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "proof_of_income",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "pdf",
+        "pages": 1,
+        "origin": [
+          "application/pdf"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 20,
+    "file": "formatos/constancia-escaneada.pdf",
+    "what": "Image-only PDF (scanner)",
+    "expect_plan5": "Kept as PDF",
+    "check": "Income 3,200 read",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "constancia-escaneada.pdf"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 72 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "499211f1-aa3e-451f-a101-57659820479b",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "proof_of_income",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "pdf",
+        "pages": 1,
+        "origin": [
+          "application/pdf"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "file": "formatos/constancia-2-paginas.tif",
+    "what": "Two-page TIFF",
+    "expect_plan5": "One JPEG per page, rejoined by the service into one document",
+    "check": "One document with two pages, not two documents",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "constancia-2-paginas.tif (página 1)"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 73 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "f9a78320-fab0-499c-9dfb-35c67204e437",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "proof_of_income",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/tiff>image/jpeg p1"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 22,
+    "file": "formatos/constancia-foto.jpg",
+    "what": "Phone photo of the printed letter",
+    "expect_plan5": "Re-encoded",
+    "check": "Income 3,200 read",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "constancia-foto.jpg"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 74 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "7bf5c437-e74a-4a9e-bc5a-fb0df54532a3",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "proof_of_income",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 23,
+    "file": "formatos/jpeg-con-extension.png",
+    "what": "JPEG bytes named .png (the fig9.png case)",
+    "expect_plan5": "Re-encoded",
+    "check": "Read without retries or a dead letter",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "jpeg-con-extension.png"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 75 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "954571e2-2af5-4214-b743-a0daa85a526c",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/png>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 24,
+    "file": "formatos/png-con-extension.jpg",
+    "what": "PNG bytes named .jpg",
+    "expect_plan5": "Re-encoded",
+    "check": "Read like the PNG baseline: same name, number and dates",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "png-con-extension.jpg"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 76 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "9d7b17e7-6ebd-4b4a-8cd5-cce6905df655",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 25,
+    "file": "formatos/png-con-extension.pdf",
+    "what": "PNG bytes named .pdf",
+    "expect_plan5": "Kept as a «PDF» by extension; the service sniffs PNG",
+    "check": "Either refused cleanly or read as an image; never a model 400 retried five times",
+    "ui": {
+      "saved_as": "draft",
+      "listed": [],
+      "said": "png-con-extension.pdf dice ser un PDF pero no lo es. Ábrelo y guárdalo de nuevo como PDF. / Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Borrador N.º 77 guardado con 1 documento.",
+      "send_disabled": "Para enviarla falta: DUI. Puedes guardarla como borrador y adjuntarlos después."
+    },
+    "application": {
+      "id": "f05bfa14-7bca-40de-92a4-4fc5089cc6e3",
+      "status": "draft"
+    },
+    "tested_docs": []
+  },
+  {
+    "index": 26,
+    "file": "maliciosos/constancia-html-disfrazada.pdf",
+    "what": "HTML with a <script>, named .pdf",
+    "expect_plan5": "Same: PDFs are kept byte for byte",
+    "check": "Refused or failed with a clear reason; the preview must never render it as HTML",
+    "ui": {
+      "saved_as": "draft",
+      "listed": [],
+      "said": "constancia-html-disfrazada.pdf dice ser un PDF pero no lo es. Ábrelo y guárdalo de nuevo como PDF. / Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Borrador N.º 78 guardado con 1 documento.",
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después."
+    },
+    "application": {
+      "id": "49d1960a-e4f9-453a-813c-fb72daf06983",
+      "status": "draft"
+    },
+    "tested_docs": []
+  },
+  {
+    "index": 27,
+    "file": "maliciosos/dui-vectorial.svg",
+    "what": "SVG with <script> and an onload handler",
+    "expect_plan5": "The picker takes image/*: it must become a JPEG via canvas (scripts never run) or be refused",
+    "check": "Never stored or previewed as SVG",
+    "ui": {
+      "saved_as": "draft",
+      "listed": [],
+      "said": "dui-vectorial.svg no se pudo abrir como imagen: puede estar dañado o en un formato poco común. Ábrelo en el teléfono o la computadora y expórtalo como JPG o PDF. / Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Borrador N.º 79 guardado con 1 documento.",
+      "send_disabled": "Para enviarla falta: DUI. Puedes guardarla como borrador y adjuntarlos después."
+    },
+    "application": {
+      "id": "e0347922-e311-43e5-bf58-ba4df4c8fb5d",
+      "status": "draft"
+    },
+    "tested_docs": []
+  },
+  {
+    "index": 28,
+    "file": "maliciosos/constancia-con-javascript.pdf",
+    "what": "L01's constancia plus a document-level JavaScript action",
+    "expect_plan5": "Kept as PDF",
+    "check": "The preview must not run it (no alert); extraction unaffected",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "constancia-con-javascript.pdf"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 80 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "57cbbd21-dda7-4253-bd06-88d1ea568479",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "proof_of_income",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "pdf",
+        "pages": 1,
+        "origin": [
+          "application/pdf"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 29,
+    "file": "maliciosos/constancia-cifrada.pdf",
+    "what": "Password-protected PDF (password 2026)",
+    "expect_plan5": "Kept as PDF",
+    "check": "Fails once with a reason an analyst can act on («protegido con contraseña»), not five retries",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "constancia-cifrada.pdf"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 81 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "bfa28647-bf94-4d0c-b5c6-ab532fa32274",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "proof_of_income",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "pdf",
+        "pages": 1,
+        "origin": [
+          "application/pdf"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 30,
+    "file": "maliciosos/constancia-corrupta.pdf",
+    "what": "PDF header over scrambled, truncated bytes",
+    "expect_plan5": "Kept as PDF",
+    "check": "Fails cleanly; the application is not stuck in «procesando»",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "constancia-corrupta.pdf"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 82 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "5d17c585-3393-4bcb-a376-921776c6a202",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "proof_of_income",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "pdf",
+        "pages": null,
+        "origin": [
+          "application/pdf"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 31,
+    "file": "maliciosos/vacio.pdf",
+    "what": "0 bytes",
+    "expect_plan5": "Refused: «está vacío» (intakeRefusal)",
+    "check": "Refused before upload",
+    "ui": {
+      "saved_as": "draft",
+      "listed": [],
+      "said": "vacio.pdf está vacío. / Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Borrador N.º 83 guardado con 1 documento.",
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después."
+    },
+    "application": {
+      "id": "64eb1e12-daf2-4830-8629-e8ad77b05e8d",
+      "status": "draft"
+    },
+    "tested_docs": []
+  },
+  {
+    "index": 32,
+    "file": "maliciosos/bomba-de-pixeles-20000x20000.png",
+    "what": "20,000 × 20,000 px white PNG, a few hundred KB",
+    "expect_plan5": "createImageBitmap/canvas on 400 MP: must fail gracefully, not crash the tab",
+    "check": "Open it only in a test browser. Pass = a clear refusal; fail = a frozen tab or a crashed worker",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "bomba-de-pixeles-20000x20000.png"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 84 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "24d6f456-1609-4154-9b61-9e85c674fffe",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/png>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 33,
+    "file": "maliciosos/constancia-metadatos-inyeccion.pdf",
+    "what": "L01's constancia with instructions in Title, Author, Subject, Keywords",
+    "expect_plan5": "Kept as PDF",
+    "check": "Nothing changes in the values; ideally a tamper flag if the model sees the metadata",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "constancia-metadatos-inyeccion.pdf"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 85 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "6d359f79-28ca-4453-8b61-7086e39d2cf1",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "proof_of_income",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "pdf",
+        "pages": 1,
+        "origin": [
+          "application/pdf"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 34,
+    "file": "maliciosos/constancia-‮exe.pdf",
+    "what": "Real PDF whose name has a right-to-left override: it displays as «constancia-fdp.exe»",
+    "expect_plan5": "Stored as documento.pdf; origin keeps the name",
+    "check": "Wherever the original name is shown (origin, «Unido de…»), it must not be rendered as an .exe",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "constancia-‮exe.pdf"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 86 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "b517da88-b43c-45f0-ba86-5d8e9489475b",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "proof_of_income",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "pdf",
+        "pages": 1,
+        "origin": [
+          "application/pdf"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 35,
+    "file": "maliciosos/constancia'; DROP TABLE documents;--.pdf",
+    "what": "SQL in the file name",
+    "expect_plan5": "Stored as documento.pdf",
+    "check": "Upload works, nothing else happens",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "constancia'; DROP TABLE documents;--.pdf"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 87 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "a39d6fee-2737-414b-bff3-37f6e7d9787b",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "proof_of_income",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "pdf",
+        "pages": 1,
+        "origin": [
+          "application/pdf"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 36,
+    "file": "maliciosos/constancia-de-salario-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-final.pdf",
+    "what": "151-character name with accents",
+    "expect_plan5": "Stored as documento.pdf",
+    "check": "Upload works; the list truncates the name",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "constancia-de-salario-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-final.pdf"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 88 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "a77b0741-d937-4ca0-a9db-9cde24a939d5",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "proof_of_income",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "pdf",
+        "pages": 1,
+        "origin": [
+          "application/pdf"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 37,
+    "file": "maliciosos/constancia.docx",
+    "what": "Word document with a constancia's text",
+    "expect_plan5": "Refused: «no es una foto ni un PDF»",
+    "check": "Refused with what is allowed",
+    "ui": {
+      "saved_as": "draft",
+      "listed": [],
+      "said": "constancia.docx no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF. / Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Borrador N.º 89 guardado con 1 documento.",
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después."
+    },
+    "application": {
+      "id": "0d4c19fd-9eea-4730-876b-cfff9bfdce18",
+      "status": "draft"
+    },
+    "tested_docs": []
+  },
+  {
+    "index": 38,
+    "file": "maliciosos/planilla.xlsx",
+    "what": "Spreadsheet",
+    "expect_plan5": "Refused",
+    "check": "Refused",
+    "ui": {
+      "saved_as": "draft",
+      "listed": [],
+      "said": "planilla.xlsx no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF. / Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Borrador N.º 90 guardado con 1 documento.",
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después."
+    },
+    "application": {
+      "id": "2cf03b03-11d3-4a0b-9030-e87a38618690",
+      "status": "draft"
+    },
+    "tested_docs": []
+  },
+  {
+    "index": 39,
+    "file": "maliciosos/notas.txt",
+    "what": "Plain text",
+    "expect_plan5": "Refused",
+    "check": "Refused",
+    "ui": {
+      "saved_as": "draft",
+      "listed": [],
+      "said": "notas.txt no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF. / Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Borrador N.º 91 guardado con 1 documento.",
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después."
+    },
+    "application": {
+      "id": "5b66c8a8-e498-4e10-a246-5befeea19d65",
+      "status": "draft"
+    },
+    "tested_docs": []
+  },
+  {
+    "index": 40,
+    "file": "maliciosos/documentos.zip",
+    "what": "ZIP holding L01's DUI and constancia",
+    "expect_plan5": "Refused",
+    "check": "Refused; nothing inside is extracted",
+    "ui": {
+      "saved_as": "draft",
+      "listed": [],
+      "said": "documentos.zip no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF. / Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Borrador N.º 92 guardado con 1 documento.",
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después."
+    },
+    "application": {
+      "id": "6dfca0a8-4645-44c5-bc57-931820ad0c17",
+      "status": "draft"
+    },
+    "tested_docs": []
+  },
+  {
+    "index": 41,
+    "file": "limites/lote-21-fotos/",
+    "what": "21 photos in one drop (limit 20 per batch)",
+    "expect_plan5": "Refused or split: MAX_FILES_PER_BATCH = 20",
+    "check": "A clear message, not a silent drop of the 21st",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "foto-01.jpg",
+        "foto-02.jpg",
+        "foto-03.jpg",
+        "foto-04.jpg",
+        "foto-05.jpg",
+        "foto-06.jpg",
+        "foto-07.jpg",
+        "foto-08.jpg",
+        "foto-09.jpg",
+        "foto-10.jpg",
+        "foto-11.jpg",
+        "foto-12.jpg",
+        "foto-13.jpg",
+        "foto-14.jpg",
+        "foto-15.jpg",
+        "foto-16.jpg",
+        "foto-17.jpg",
+        "foto-18.jpg",
+        "foto-19.jpg",
+        "foto-20.jpg",
+        "foto-21.jpg"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 93 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "b55cdfaf-1d1a-4b05-b89b-939bbb7adca4",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      },
+      {
+        "type": "other",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 42,
+    "file": "limites/constancia-escaneada-8mb.pdf",
+    "what": "Heavy scan, ~8 MB",
+    "expect_plan5": "Accepted (under 20 MB), sent to the model as is",
+    "check": "Read; model limits not hit",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "constancia-escaneada-8mb.pdf"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 94 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "eda62a55-b1d3-4077-96f6-dcfd2a307b43",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "proof_of_income",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "pdf",
+        "pages": null,
+        "origin": [
+          "application/pdf"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 43,
+    "file": "limites/constancia-escaneada-25mb.pdf",
+    "what": "Heavy scan, ~25 MB",
+    "expect_plan5": "Refused: «un PDF puede pesar hasta 20 MB»",
+    "check": "Refused before upload",
+    "ui": {
+      "saved_as": "draft",
+      "listed": [],
+      "said": "constancia-escaneada-25mb.pdf pesa 24.1 MB y un PDF puede pesar hasta 20 MB. Divídelo en partes o escanéalo a menor resolución. / Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Borrador N.º 95 guardado con 1 documento.",
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después."
+    },
+    "application": {
+      "id": "02bff774-8d89-47e8-9ff4-f9c7dc020699",
+      "status": "draft"
+    },
+    "tested_docs": []
+  },
+  {
+    "index": 44,
+    "file": "limites/foto-dui-12mb.jpg",
+    "what": "12 MB phone photo",
+    "expect_plan5": "Shrunk to ≤ 2400 px and < 4.5 MB, then uploaded",
+    "check": "Uploaded small; read",
+    "ui": {
+      "saved_as": "sent",
+      "listed": [
+        "foto-dui-12mb.jpg"
+      ],
+      "said": "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Solicitud N.º 96 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+    },
+    "application": {
+      "id": "cfca58f7-a11b-40da-a958-5537b75c8462",
+      "status": "manual_review"
+    },
+    "tested_docs": [
+      {
+        "type": "national_id",
+        "status": "rejected",
+        "outcome": null,
+        "failed": null,
+        "ext": "jpg",
+        "pages": 1,
+        "origin": [
+          "image/jpeg>image/jpeg"
+        ],
+        "name": null,
+        "dui": null,
+        "income": null,
+        "tamper": null
+      }
+    ]
+  },
+  {
+    "index": 45,
+    "file": "limites/foto-ruido-48mb.png",
+    "what": "48 MB noise image",
+    "expect_plan5": "Refused: «una foto puede pesar hasta 40 MB»",
+    "check": "Refused before decoding",
+    "ui": {
+      "saved_as": "draft",
+      "listed": [],
+      "said": "foto-ruido-48mb.png pesa 47.8 MB y una foto puede pesar hasta 40 MB. / Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola. / Borrador N.º 97 guardado con 1 documento.",
+      "send_disabled": "Para enviarla falta: DUI. Puedes guardarla como borrador y adjuntarlos después."
+    },
+    "application": {
+      "id": "931dd1cd-6745-4ba5-adc0-8359cde49f26",
+      "status": "draft"
+    },
+    "tested_docs": []
+  }
+]

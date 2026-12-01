@@ -960,8 +960,11 @@ def personas(A: date) -> list[Persona]:
         ai=70, must_detect=["DUI legibility `unreadable` → flagged (sys_legibility)", "identity `unverifiable`"],
         must_not=["Values invented from the blurred DUI"]))
 
+    # Issued relative to the as-of date: a fixed 2018-05-10 made the DUI expire on
+    # 2026-05-09, so on 2026-11-30 the card was blocked as expired and the brother's
+    # constancia, which is what F21 tests, was never compared.
     p = P("kelvin", "Kelvin Alexis", "Portillo Guzmán", "M", date(2000, 4, 19), "Chalatenango, Chalatenango", "06110843",
-          date(2018, 5, 10), "Barrio El Centro, 3.ª Calle Oriente, Casa 21", "Chalatenango", "Chalatenango", "Soltero",
+          yrs(2, 40), "Barrio El Centro, 3.ª Calle Oriente, Casa 21", "Chalatenango", "Chalatenango", "Soltero",
           "Agricultor")
     out.append(Persona("F21", "kelvin-portillo", "fraude", "VIDA-STD", "His brother's constancia (L08's name and DUI on it)",
         "Same surnames and address as Kevin (L08); the constancia names Kevin Alexander, with Kevin's DUI.",

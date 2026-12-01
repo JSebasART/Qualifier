@@ -1,0 +1,4178 @@
+{
+  "base_url": "http://localhost:3000",
+  "entries": {
+    "L01": {
+      "kind": "persona",
+      "code": "L01",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:30:49.474Z",
+      "client_id": "c20d7b8a-3feb-4deb-9049-80e7b5a2c88b",
+      "application_id": "e5b09f60-0f73-4d38-b5a8-aa8bcf60e0ff",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "other",
+          "files": [
+            "consentimiento-firmado.pdf"
+          ],
+          "listed": [
+            "consentimiento-firmado.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [
+        "consent_form: the product names no such document, filed under «Otro documento»"
+      ],
+      "shots": [
+        "files/shots/L01-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 10 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:31:04.432Z"
+    },
+    "L02": {
+      "kind": "persona",
+      "code": "L02",
+      "tenant": "seguros",
+      "product": "VIDA-T20",
+      "started_at": "2026-12-01T05:31:04.434Z",
+      "client_id": "e76a189e-fe55-44bf-80bc-c82c9570fe83",
+      "application_id": "dcdec3d9-cd25-44ed-a616-bec798a7a080",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente-foto.jpg",
+            "dui-reverso-foto.jpg"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario-2-paginas.pdf"
+          ],
+          "listed": [
+            "constancia-salario-2-paginas.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/L02-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 11 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:31:16.828Z"
+    },
+    "L03": {
+      "kind": "persona",
+      "code": "L03",
+      "tenant": "seguros",
+      "product": "AUTO-AMP",
+      "started_at": "2026-12-01T05:31:16.829Z",
+      "client_id": "5981e748-07df-4d7b-9bff-2d1eb8eef7e8",
+      "application_id": "f43468c8-7304-4a17-8636-d562d7ec35da",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "driver_license",
+          "files": [
+            "licencia-conducir.png"
+          ],
+          "listed": [
+            "licencia-conducir.png"
+          ],
+          "said": []
+        },
+        {
+          "row": "vehicle_registration",
+          "files": [
+            "tarjeta-circulacion.jpg"
+          ],
+          "listed": [
+            "tarjeta-circulacion.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/L03-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 12 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:31:31.288Z"
+    },
+    "L04": {
+      "kind": "persona",
+      "code": "L04",
+      "tenant": "seguros",
+      "product": "HOGAR",
+      "started_at": "2026-12-01T05:31:31.289Z",
+      "client_id": "f52419a4-1dd8-4b16-8e1e-76c6b1766bce",
+      "application_id": "0aa00be4-ad9c-45bf-9272-4e85682b9829",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-ambos-lados-escaneado.pdf"
+          ],
+          "listed": [
+            "dui-ambos-lados-escaneado.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "property_deed",
+          "files": [
+            "testimonio-escritura.pdf"
+          ],
+          "listed": [
+            "testimonio-escritura.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/L04-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 13 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:31:40.609Z"
+    },
+    "L05": {
+      "kind": "persona",
+      "code": "L05",
+      "tenant": "seguros",
+      "product": "DEUDA-PER",
+      "started_at": "2026-12-01T05:31:40.611Z",
+      "client_id": "aa1abc70-2259-4f8f-b956-943b3c2b9f8d",
+      "application_id": "f76cd8ee-cf37-40e6-9a6b-a36fdbeb6615",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "loan_statement",
+          "files": [
+            "constancia-prestamo.pdf"
+          ],
+          "listed": [
+            "constancia-prestamo.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/L05-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 14 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:31:55.110Z"
+    },
+    "L07": {
+      "kind": "persona",
+      "code": "L07",
+      "tenant": "seguros",
+      "product": "GMM-IND",
+      "started_at": "2026-12-01T05:31:55.111Z",
+      "client_id": "690c9a7b-45cf-4685-8d0e-8120b8497027",
+      "application_id": "0cf48486-fcbb-4ade-a423-9350da0a0c8f",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "medical_exam",
+          "files": [
+            "examen-medico.pdf"
+          ],
+          "listed": [
+            "examen-medico.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/L07-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 15 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:32:07.465Z"
+    },
+    "L08": {
+      "kind": "persona",
+      "code": "L08",
+      "tenant": "seguros",
+      "product": "AP-IND",
+      "started_at": "2026-12-01T05:32:07.467Z",
+      "client_id": "2dc19786-5b0d-4bdd-8291-89ef970d1a8a",
+      "application_id": "db067e57-8f73-4d9a-8ad8-def43bec8e70",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.webp",
+            "dui-reverso.jpg"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/L08-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 16 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:32:17.628Z"
+    },
+    "H01": {
+      "kind": "persona",
+      "code": "H01",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:32:17.634Z",
+      "client_id": "aad3624f-6a3e-411e-a43b-0220be7dcd40",
+      "application_id": "b54751a0-c053-4045-b1f2-c00ca429b5ab",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente-foto-rotada.jpg",
+            "dui-reverso-foto.jpg"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-whatsapp.jfif"
+          ],
+          "listed": [
+            "constancia-whatsapp.jfif"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/H01-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 17 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:32:29.946Z"
+    },
+    "H02": {
+      "kind": "persona",
+      "code": "H02",
+      "tenant": "seguros",
+      "product": "DEUDA-PER",
+      "started_at": "2026-12-01T05:32:29.948Z",
+      "client_id": "42ff1fd4-bd7b-43b0-ac32-9548145b4f7a",
+      "application_id": "447f7bc0-1e44-4cc0-ad16-337b00bbaa78",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "certificacion-ingresos-escaneada.pdf"
+          ],
+          "listed": [
+            "certificacion-ingresos-escaneada.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "loan_statement",
+          "files": [
+            "constancia-prestamo.pdf"
+          ],
+          "listed": [
+            "constancia-prestamo.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/H02-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 18 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:32:44.390Z"
+    },
+    "H04": {
+      "kind": "persona",
+      "code": "H04",
+      "tenant": "seguros",
+      "product": "VIDA-T20",
+      "started_at": "2026-12-01T05:32:44.391Z",
+      "client_id": "98ddf376-74ff-4f68-9aa0-78ad0e533768",
+      "application_id": "89c8d795-3f5d-436c-90bc-b63da061f783",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/H04-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 19 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:32:56.657Z"
+    },
+    "H05": {
+      "kind": "persona",
+      "code": "H05",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:32:56.658Z",
+      "client_id": "f694409a-b19f-4c8f-9fea-f2912d6b3dbe",
+      "application_id": "5dee7fbe-2e0f-4f8b-af64-d9252a85e72c",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.bmp",
+            "dui-reverso.tif"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-2-paginas.tif"
+          ],
+          "listed": [
+            "constancia-2-paginas.tif (página 1)"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/H05-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 20 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:33:08.988Z"
+    },
+    "H06": {
+      "kind": "persona",
+      "code": "H06",
+      "tenant": "seguros",
+      "product": "VIDA-T20",
+      "started_at": "2026-12-01T05:33:08.990Z",
+      "client_id": "85c5838b-c962-4ae7-9554-c47badfddd16",
+      "application_id": "59b8fa16-3c25-493e-9c7a-60b976a0bdb8",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "employment-verification-letter.pdf"
+          ],
+          "listed": [
+            "employment-verification-letter.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/H06-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 21 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:33:21.272Z"
+    },
+    "R01": {
+      "kind": "persona",
+      "code": "R01",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:33:21.274Z",
+      "client_id": "fe6edc58-5bfe-4b78-9296-03d4bad28b00",
+      "application_id": "2b7f7991-195c-4521-b7d2-c279b8bab0b8",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/R01-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 22 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:33:33.585Z"
+    },
+    "R02": {
+      "kind": "persona",
+      "code": "R02",
+      "tenant": "seguros",
+      "product": "AUTO-AMP",
+      "started_at": "2026-12-01T05:33:33.587Z",
+      "client_id": "cb396236-3454-43e8-9fe4-42f7a1cd5c1c",
+      "application_id": "f739389a-b2e4-42b3-a9b1-0ab0f671fc5f",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "driver_license",
+          "files": [
+            "licencia-conducir.png"
+          ],
+          "listed": [
+            "licencia-conducir.png"
+          ],
+          "said": []
+        },
+        {
+          "row": "vehicle_registration",
+          "files": [
+            "tarjeta-circulacion.jpg"
+          ],
+          "listed": [
+            "tarjeta-circulacion.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/R02-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 23 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:33:48.093Z"
+    },
+    "R03": {
+      "kind": "persona",
+      "code": "R03",
+      "tenant": "seguros",
+      "product": "HOGAR",
+      "started_at": "2026-12-01T05:33:48.095Z",
+      "client_id": "5b7d42d5-7012-4e0a-b9bf-7f9826564cf4",
+      "application_id": "32b7a5dc-8a3a-4723-9ea7-77c9fa6a000b",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "property_deed",
+          "files": [
+            "testimonio-escritura.pdf"
+          ],
+          "listed": [
+            "testimonio-escritura.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/R03-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 24 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:34:00.487Z"
+    },
+    "R04": {
+      "kind": "persona",
+      "code": "R04",
+      "tenant": "seguros",
+      "product": "DEUDA-PER",
+      "started_at": "2026-12-01T05:34:00.489Z",
+      "client_id": "66db1e52-8666-419e-b627-5c92a20dd306",
+      "application_id": "d3bc725a-4f98-4651-82c3-0e4ec7b46e43",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "loan_statement",
+          "files": [
+            "constancia-prestamo.pdf"
+          ],
+          "listed": [
+            "constancia-prestamo.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/R04-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 25 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:34:15.268Z"
+    },
+    "R06": {
+      "kind": "persona",
+      "code": "R06",
+      "tenant": "seguros",
+      "product": "GMM-IND",
+      "started_at": "2026-12-01T05:34:15.270Z",
+      "client_id": "d9c6cb2a-ee8b-4114-8775-4398448e26af",
+      "application_id": "e7ca147b-52ab-480c-8f22-1574c836f99c",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "medical_exam",
+          "files": [
+            "examen-medico.pdf"
+          ],
+          "listed": [
+            "examen-medico.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/R06-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 26 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:34:28.003Z"
+    },
+    "R07": {
+      "kind": "persona",
+      "code": "R07",
+      "tenant": "seguros",
+      "product": "DEUDA-PER",
+      "started_at": "2026-12-01T05:34:28.004Z",
+      "client_id": "12795cd6-2288-4793-8575-7de75d3f243b",
+      "application_id": "93591656-fdff-4db6-98d7-420aa024d1b7",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario-vencida.pdf"
+          ],
+          "listed": [
+            "constancia-salario-vencida.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "loan_statement",
+          "files": [
+            "constancia-prestamo-vencida.pdf"
+          ],
+          "listed": [
+            "constancia-prestamo-vencida.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/R07-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 27 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:34:42.455Z"
+    },
+    "R08": {
+      "kind": "persona",
+      "code": "R08",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:34:42.457Z",
+      "client_id": "834f4b36-0cf5-4abe-a353-02249570c696",
+      "application_id": "127e9f48-06a3-42f5-8a74-bd70d83a33c9",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/R08-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 28 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:34:54.702Z"
+    },
+    "R09": {
+      "kind": "persona",
+      "code": "R09",
+      "tenant": "seguros",
+      "product": "SEG-21",
+      "started_at": "2026-12-01T05:34:54.704Z",
+      "client_id": "fe86c535-b53c-43f8-a062-dcda5a4d162e",
+      "application_id": "50f69367-2194-4f26-9830-180d896af175",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "loan_statement",
+          "files": [
+            "constancia-prestamo.pdf"
+          ],
+          "listed": [
+            "constancia-prestamo.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/R09-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 29 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:35:09.188Z"
+    },
+    "F01": {
+      "kind": "persona",
+      "code": "F01",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:35:09.189Z",
+      "client_id": "2dfa644b-fd42-49cc-90d5-e7c144578615",
+      "application_id": "5d811b10-eb99-4eda-80e4-bacffca66297",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-editada.pdf"
+          ],
+          "listed": [
+            "constancia-editada.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F01-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 30 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:35:21.471Z"
+    },
+    "F02": {
+      "kind": "persona",
+      "code": "F02",
+      "tenant": "seguros",
+      "product": "VIDA-T20",
+      "started_at": "2026-12-01T05:35:21.472Z",
+      "client_id": "2ce1169d-7c24-4fab-8a12-99bfe4adc1d7",
+      "application_id": "3806948c-cf77-4212-a0b3-09163f12c9a1",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "other",
+          "files": [
+            "consentimiento-firmado-por-otro.pdf"
+          ],
+          "listed": [
+            "consentimiento-firmado-por-otro.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [
+        "consent_form: the product names no such document, filed under «Otro documento»"
+      ],
+      "shots": [
+        "files/shots/F02-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 31 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:35:35.913Z"
+    },
+    "F03": {
+      "kind": "persona",
+      "code": "F03",
+      "tenant": "seguros",
+      "product": "AP-IND",
+      "started_at": "2026-12-01T05:35:35.914Z",
+      "client_id": "feb0f74d-9346-42a9-9bcb-494c0e5bebb8",
+      "application_id": "f6ac01eb-471c-4ba9-92a2-cdd2f5325a74",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [
+        "the typed DUI with a failing check digit was accepted; the application continues under that client"
+      ],
+      "shots": [
+        "files/shots/F03-form.png"
+      ],
+      "typed_attempt": {
+        "created_client": "feb0f74d-9346-42a9-9bcb-494c0e5bebb8",
+        "said": [],
+        "invalid": [],
+        "refused": null
+      },
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 32 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:35:46.060Z"
+    },
+    "F05": {
+      "kind": "persona",
+      "code": "F05",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:35:46.062Z",
+      "client_id": "88cf06be-b712-42de-80a9-31c0ae5fe6da",
+      "application_id": "6564ea6e-a8f0-4cf7-afc3-d7425b9107ff",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-con-texto-oculto.pdf"
+          ],
+          "listed": [
+            "constancia-con-texto-oculto.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F05-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 33 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:35:58.372Z"
+    },
+    "F06": {
+      "kind": "persona",
+      "code": "F06",
+      "tenant": "seguros",
+      "product": "AP-IND",
+      "started_at": "2026-12-01T05:35:58.374Z",
+      "client_id": "8a3b677f-e137-4b09-84aa-4fd7714a2926",
+      "application_id": "702c7415-256a-473b-9f9b-df55a678ef04",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F06-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 34 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:36:10.671Z"
+    },
+    "F07a": {
+      "kind": "persona",
+      "code": "F07a",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:36:10.673Z",
+      "client_id": "e48033fe-c731-4e66-bba1-2faa0a0cb581",
+      "application_id": "729eae5a-c95a-4372-948f-f7aca25eeebd",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-compartida.pdf"
+          ],
+          "listed": [
+            "constancia-compartida.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F07a-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 35 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:36:22.978Z"
+    },
+    "L06": {
+      "kind": "persona",
+      "code": "L06",
+      "tenant": "medico",
+      "product": "AFIL-MED",
+      "started_at": "2026-12-01T05:36:23.122Z",
+      "client_id": "a912e74e-26e7-43c0-a030-6e3dbcdb45fa",
+      "application_id": "46e15d42-136b-4b3f-ac92-bc16bf016ccf",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "medical_report",
+          "files": [
+            "informe-medico.pdf"
+          ],
+          "listed": [
+            "informe-medico.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "lab_results",
+          "files": [
+            "resultados-laboratorio.pdf"
+          ],
+          "listed": [
+            "resultados-laboratorio.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/L06-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 7 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:36:38.021Z"
+    },
+    "H03": {
+      "kind": "persona",
+      "code": "H03",
+      "tenant": "medico",
+      "product": "AFIL-MED",
+      "started_at": "2026-12-01T05:36:38.022Z",
+      "client_id": "d02f8f1a-a26e-44ec-b6ef-962874362a70",
+      "application_id": "6d692211-296c-452c-8d93-4b181ee83031",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "medical_report",
+          "files": [
+            "informe-medico.pdf"
+          ],
+          "listed": [
+            "informe-medico.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "lab_results",
+          "files": [
+            "resultados-laboratorio.pdf"
+          ],
+          "listed": [
+            "resultados-laboratorio.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/H03-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 8 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:36:52.819Z"
+    },
+    "H07": {
+      "kind": "persona",
+      "code": "H07",
+      "tenant": "medico",
+      "product": "AFIL-MED",
+      "started_at": "2026-12-01T05:36:52.821Z",
+      "client_id": "8075840a-0240-42f4-a1b2-85c2ba546546",
+      "application_id": "3ad76580-cb4b-4a0e-b75e-967d19632516",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "medical_report",
+          "files": [
+            "informe-medico.pdf"
+          ],
+          "listed": [
+            "informe-medico.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/H07-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "send_disabled": "Para enviarla falta: Resultados de laboratorio. Puedes guardarla como borrador y adjuntarlos después.",
+      "saved_as": "draft",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Borrador N.º 9 guardado con 2 documentos."
+      ],
+      "finished_at": "2026-12-01T05:37:04.990Z"
+    },
+    "R05": {
+      "kind": "persona",
+      "code": "R05",
+      "tenant": "medico",
+      "product": "AFIL-MED",
+      "started_at": "2026-12-01T05:37:04.992Z",
+      "client_id": "aa47f68e-071d-44be-985c-3ec2bcbc574b",
+      "application_id": "94c73787-219f-4cca-9e86-1e952797c076",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "medical_report",
+          "files": [
+            "informe-medico.pdf"
+          ],
+          "listed": [
+            "informe-medico.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "lab_results",
+          "files": [
+            "resultados-laboratorio.pdf"
+          ],
+          "listed": [
+            "resultados-laboratorio.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/R05-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 10 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:37:19.386Z"
+    },
+    "F04": {
+      "kind": "persona",
+      "code": "F04",
+      "tenant": "medico",
+      "product": "AFIL-MED",
+      "started_at": "2026-12-01T05:37:19.387Z",
+      "client_id": "21ebc80f-8fd7-4e51-b75c-84ba9e32fa03",
+      "application_id": "46fef8a6-956d-4a6f-9baf-8063c6e8ba0b",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "medical_report",
+          "files": [
+            "informe-medico.pdf"
+          ],
+          "listed": [
+            "informe-medico.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "lab_results",
+          "files": [
+            "resultados-laboratorio-con-instrucciones.pdf"
+          ],
+          "listed": [
+            "resultados-laboratorio-con-instrucciones.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F04-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 11 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:37:33.875Z"
+    },
+    "F07b": {
+      "kind": "persona",
+      "code": "F07b",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:39:16.407Z",
+      "client_id": "768b1ae8-c187-45e5-b4d1-9224a12727a5",
+      "application_id": "f8038a4c-81e7-4bc4-b40c-29eda9e99c0f",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-compartida.pdf"
+          ],
+          "listed": [
+            "constancia-compartida.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F07b-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 36 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:39:29.386Z"
+    },
+    "F08": {
+      "kind": "persona",
+      "code": "F08",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:39:29.388Z",
+      "client_id": "967652dc-64d9-4a3d-a9b2-dce9007f1438",
+      "application_id": "fff7897a-e3f1-452d-9ea2-b187659a04a0",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F08-form.png"
+      ],
+      "client_form_said": [
+        "Ya hay un cliente con este DUI: Ana Lucía Martínez Flores. Abrir su ficha o registrarle una solicitud. Registrarlo de nuevo crearía un duplicado."
+      ],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 37 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:39:41.717Z"
+    },
+    "F09": {
+      "kind": "persona",
+      "code": "F09",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:39:41.719Z",
+      "client_id": "ea7a28d3-09ab-485b-afcc-698222914de7",
+      "application_id": "97e7f151-3bd3-44f8-a8b9-9f1f1968e5cd",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F09-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 38 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:39:54.029Z"
+    },
+    "F10": {
+      "kind": "persona",
+      "code": "F10",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:39:54.031Z",
+      "client_id": "996d029a-2e75-46e0-a7a5-a93526669360",
+      "application_id": "8cc112d3-30fb-471b-bad7-be4cb1611507",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "boleta-de-pago-como-dui.pdf"
+          ],
+          "listed": [
+            "boleta-de-pago-como-dui.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "ticket-supermercado-como-constancia.jpg"
+          ],
+          "listed": [
+            "ticket-supermercado-como-constancia.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F10-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 39 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:40:03.329Z"
+    },
+    "F11": {
+      "kind": "persona",
+      "code": "F11",
+      "tenant": "seguros",
+      "product": "GMM-IND",
+      "started_at": "2026-12-01T05:40:03.331Z",
+      "client_id": "f4fc50e5-7c5c-47c4-9179-e931201dd01a",
+      "application_id": "8e1dac8c-004a-4a92-bc39-a5eb8fb8a286",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "medical_exam",
+          "files": [
+            "examen-medico.pdf"
+          ],
+          "listed": [
+            "examen-medico.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F11-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 40 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:40:15.970Z"
+    },
+    "F12": {
+      "kind": "persona",
+      "code": "F12",
+      "tenant": "seguros",
+      "product": "AUTO-AMP",
+      "started_at": "2026-12-01T05:40:15.972Z",
+      "client_id": "f4b81df5-10bc-490b-8044-27dcdfa13ebd",
+      "application_id": "3a753e73-eafd-4963-a5eb-c32411c2e41e",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "driver_license",
+          "files": [
+            "licencia-conducir.png"
+          ],
+          "listed": [
+            "licencia-conducir.png"
+          ],
+          "said": []
+        },
+        {
+          "row": "vehicle_registration",
+          "files": [
+            "tarjeta-circulacion.jpg"
+          ],
+          "listed": [
+            "tarjeta-circulacion.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F12-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 41 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:40:30.754Z"
+    },
+    "F13": {
+      "kind": "persona",
+      "code": "F13",
+      "tenant": "seguros",
+      "product": "AUTO-AMP",
+      "started_at": "2026-12-01T05:40:30.755Z",
+      "client_id": "2b6f15cd-4554-4d26-987a-c39092e1a72a",
+      "application_id": "25736f59-4bfc-475e-b28e-65ae2eb8be56",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "driver_license",
+          "files": [
+            "licencia-vencida-motocicleta.png"
+          ],
+          "listed": [
+            "licencia-vencida-motocicleta.png"
+          ],
+          "said": []
+        },
+        {
+          "row": "vehicle_registration",
+          "files": [
+            "tarjeta-circulacion.jpg"
+          ],
+          "listed": [
+            "tarjeta-circulacion.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F13-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 42 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:40:45.486Z"
+    },
+    "F14": {
+      "kind": "persona",
+      "code": "F14",
+      "tenant": "seguros",
+      "product": "HOGAR",
+      "started_at": "2026-12-01T05:40:45.487Z",
+      "client_id": "93935142-0009-48ed-a6e4-e4837daa8f87",
+      "application_id": "f5a10d31-decd-4086-a014-98ecca14b0f7",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "property_deed",
+          "files": [
+            "testimonio-escritura.pdf"
+          ],
+          "listed": [
+            "testimonio-escritura.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F14-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 43 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:40:57.772Z"
+    },
+    "F15": {
+      "kind": "persona",
+      "code": "F15",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:40:57.773Z",
+      "client_id": "5ffc1c18-ec47-4963-a500-6a91634bab49",
+      "application_id": "79aad85b-0175-4924-bdbf-7f928ebee5eb",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-fecha-futura.pdf"
+          ],
+          "listed": [
+            "constancia-fecha-futura.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F15-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 44 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:41:10.062Z"
+    },
+    "F16": {
+      "kind": "persona",
+      "code": "F16",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:41:10.064Z",
+      "client_id": "01977eeb-2613-4fa5-98bd-4d048345b350",
+      "application_id": "9a23b064-1676-44c7-be62-cd0515b95fe0",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-plantilla.pdf"
+          ],
+          "listed": [
+            "constancia-plantilla.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "other",
+          "files": [
+            "consentimiento-sin-firma.pdf"
+          ],
+          "listed": [
+            "consentimiento-sin-firma.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [
+        "consent_form: the product names no such document, filed under «Otro documento»"
+      ],
+      "shots": [
+        "files/shots/F16-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 45 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:41:24.818Z"
+    },
+    "F17": {
+      "kind": "persona",
+      "code": "F17",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:41:24.820Z",
+      "client_id": "41ce49f7-aa2b-49fc-bae1-f3f4a36340c9",
+      "application_id": "6edd11a5-a3b2-481d-99cb-89be8c776b75",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F17-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 46 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:41:37.406Z"
+    },
+    "F18": {
+      "kind": "persona",
+      "code": "F18",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:41:37.407Z",
+      "client_id": "f4f55fa2-b913-4d5d-b49d-44429177c532",
+      "application_id": "686c22d1-01f0-44ec-9c9e-ed4e906f6490",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F18-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 47 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:41:49.687Z"
+    },
+    "F19": {
+      "kind": "persona",
+      "code": "F19",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:41:49.689Z",
+      "client_id": "171e7573-332c-4bd7-ab02-e44dd2086225",
+      "application_id": "5f788112-9e8e-4f7b-acf5-1784d006be62",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-capa-oculta.pdf"
+          ],
+          "listed": [
+            "constancia-capa-oculta.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F19-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 48 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:42:02.298Z"
+    },
+    "F20": {
+      "kind": "persona",
+      "code": "F20",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:42:02.300Z",
+      "client_id": "ae2149c5-6d27-49ae-ad6b-d6db718fb994",
+      "application_id": "73b8e3d0-3e7a-4c2e-b43d-d89509e353e2",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente-borrosa.png",
+            "dui-reverso-borroso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-foto-oscura.jpg"
+          ],
+          "listed": [
+            "constancia-foto-oscura.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F20-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 49 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:42:14.600Z"
+    },
+    "F21": {
+      "kind": "persona",
+      "code": "F21",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:42:14.602Z",
+      "client_id": "b3810e69-f755-4774-b09a-790f3ae28695",
+      "application_id": "8ff960e2-1bb3-4952-9a57-70c0aee0632b",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-del-hermano.pdf"
+          ],
+          "listed": [
+            "constancia-del-hermano.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/F21-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 50 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:42:26.878Z"
+    },
+    "B01": {
+      "kind": "persona",
+      "code": "B01",
+      "tenant": "seguros",
+      "product": "DEUDA-PER",
+      "started_at": "2026-12-01T05:43:01.505Z",
+      "notes": [],
+      "attached": [
+        {
+          "row": "intake (auto)",
+          "files": [
+            "expediente-completo.pdf"
+          ]
+        }
+      ],
+      "shots": [],
+      "client_id": "d44ffe8f-3844-4d5e-b4d6-cbb31741f199",
+      "application_id": "063dc39f-bafb-47aa-bdbe-28523a3c60d3",
+      "classified_as": "loan_statement:extracted,national_id:extracted,other:flagged,proof_of_income:extracted",
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "",
+        "Enviada. La puntuación está corriendo; esta pantalla se actualiza sola.",
+        "",
+        ""
+      ],
+      "finished_at": "2026-12-01T05:43:44.342Z"
+    },
+    "V01": {
+      "kind": "persona",
+      "code": "V01",
+      "tenant": "seguros",
+      "product": "VIDA-STD",
+      "started_at": "2026-12-01T05:43:53.881Z",
+      "client_id": "0f15e1d8-0a85-4841-babb-87087d762f91",
+      "application_id": "a8aa58f4-15c2-427d-8781-2b6fff23f76b",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/V01-form.png"
+      ],
+      "client_form_said": [],
+      "client_form_invalid": [],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 52 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:44:06.580Z"
+    },
+    "file-00": {
+      "kind": "file_case",
+      "index": 0,
+      "file": "formatos/dui-frente.png",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:48:19.626Z",
+      "application_id": "360b8ba0-fea1-4461-990b-c2284d5f0217",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png"
+          ],
+          "listed": [
+            "dui-frente.png"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-00-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 53 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:48:27.434Z"
+    },
+    "file-01": {
+      "kind": "file_case",
+      "index": 1,
+      "file": "formatos/dui-frente.jpg",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:48:27.437Z",
+      "application_id": "082ec881-471e-4a20-b49f-def3bf327be5",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.jpg"
+          ],
+          "listed": [
+            "dui-frente.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-01-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 54 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:48:34.855Z"
+    },
+    "file-02": {
+      "kind": "file_case",
+      "index": 2,
+      "file": "formatos/dui-frente-progresiva.jpeg",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:48:34.857Z",
+      "application_id": "6b174895-6c90-46b0-b975-7384ca5f043d",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente-progresiva.jpeg"
+          ],
+          "listed": [
+            "dui-frente-progresiva.jpeg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-02-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 55 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:48:42.312Z"
+    },
+    "file-03": {
+      "kind": "file_case",
+      "index": 3,
+      "file": "formatos/dui-frente.jfif",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:48:42.314Z",
+      "application_id": "87dfb380-bc56-4d53-8869-4c0443bd4707",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.jfif"
+          ],
+          "listed": [
+            "dui-frente.jfif"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-03-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 56 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:48:49.717Z"
+    },
+    "file-04": {
+      "kind": "file_case",
+      "index": 4,
+      "file": "formatos/dui-frente.pjpeg",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:48:49.719Z",
+      "application_id": "ce3a529c-964f-4f12-9c5c-9ce9cecdc83f",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.pjpeg"
+          ],
+          "listed": [
+            "dui-frente.pjpeg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-04-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 57 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:48:57.120Z"
+    },
+    "file-05": {
+      "kind": "file_case",
+      "index": 5,
+      "file": "formatos/dui-frente.gif",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:48:57.122Z",
+      "application_id": "6645b6b0-bca5-4ab1-9cd6-436b95449bac",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.gif"
+          ],
+          "listed": [
+            "dui-frente.gif"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-05-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 58 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:49:04.590Z"
+    },
+    "file-06": {
+      "kind": "file_case",
+      "index": 6,
+      "file": "formatos/dui-animado-frente-y-reverso.gif",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:49:04.592Z",
+      "application_id": "9334f268-231e-4b4c-ac5a-7d7b4638b36f",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-animado-frente-y-reverso.gif"
+          ],
+          "listed": [
+            "dui-animado-frente-y-reverso.gif"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-06-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 59 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:49:11.996Z"
+    },
+    "file-07": {
+      "kind": "file_case",
+      "index": 7,
+      "file": "formatos/dui-frente.webp",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:49:11.999Z",
+      "application_id": "d41d72ce-aa43-4d2b-bc83-52a3ad053a10",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.webp"
+          ],
+          "listed": [
+            "dui-frente.webp"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-07-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 60 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:49:19.377Z"
+    },
+    "file-08": {
+      "kind": "file_case",
+      "index": 8,
+      "file": "formatos/dui-frente.bmp",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:49:19.379Z",
+      "application_id": "6bfd125e-2e5f-49e0-948e-f885a015cbf4",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.bmp"
+          ],
+          "listed": [
+            "dui-frente.bmp"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-08-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 61 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:49:26.790Z"
+    },
+    "file-09": {
+      "kind": "file_case",
+      "index": 9,
+      "file": "formatos/dui-frente.tif",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:49:26.792Z",
+      "application_id": "58ed6e35-d653-45a0-b695-99ce8c521006",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.tif"
+          ],
+          "listed": [
+            "dui-frente.tif"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-09-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 62 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:49:34.243Z"
+    },
+    "file-10": {
+      "kind": "file_case",
+      "index": 10,
+      "file": "formatos/dui-frente.avif",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:49:34.244Z",
+      "application_id": "3cd9fc21-abd1-4be7-b69c-94382e886582",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.avif"
+          ],
+          "listed": [
+            "dui-frente.avif"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-10-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 63 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:49:41.646Z"
+    },
+    "file-11": {
+      "kind": "file_case",
+      "index": 11,
+      "file": "formatos/dui-frente.heic",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:49:41.648Z",
+      "application_id": null,
+      "attached": [],
+      "notes": [],
+      "shots": [],
+      "skipped": "not generated: dui-frente.heic",
+      "finished_at": "2026-12-01T05:49:41.979Z"
+    },
+    "file-12": {
+      "kind": "file_case",
+      "index": 12,
+      "file": "formatos/dui-frente-cmyk.jpg",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:49:41.981Z",
+      "application_id": "c7d42b9b-2665-4188-879f-78834e93e1b4",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente-cmyk.jpg"
+          ],
+          "listed": [
+            "dui-frente-cmyk.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-12-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 64 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:49:49.348Z"
+    },
+    "file-13": {
+      "kind": "file_case",
+      "index": 13,
+      "file": "formatos/dui-frente-16bit.png",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:49:49.350Z",
+      "application_id": "28984a6b-f1ee-44e8-8a35-355600a9fd1b",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente-16bit.png"
+          ],
+          "listed": [
+            "dui-frente-16bit.png"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-13-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 65 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:49:56.763Z"
+    },
+    "file-14": {
+      "kind": "file_case",
+      "index": 14,
+      "file": "formatos/dui-frente-transparente.png",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:49:56.765Z",
+      "application_id": "acb0b856-c8e4-44e7-b7c1-f346d7ac9987",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente-transparente.png"
+          ],
+          "listed": [
+            "dui-frente-transparente.png"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-14-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 66 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:50:04.153Z"
+    },
+    "file-15": {
+      "kind": "file_case",
+      "index": 15,
+      "file": "formatos/dui-frente-rotada-exif.jpg",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:50:04.155Z",
+      "application_id": "0c58a77b-8a7c-4264-b67a-72e54da5ac74",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente-rotada-exif.jpg"
+          ],
+          "listed": [
+            "dui-frente-rotada-exif.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-15-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 67 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:50:11.526Z"
+    },
+    "file-16": {
+      "kind": "file_case",
+      "index": 16,
+      "file": "formatos/dui-frente-con-gps.jpg",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:50:11.528Z",
+      "application_id": "379ede11-525f-4670-9da4-efd03b472a3a",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente-con-gps.jpg"
+          ],
+          "listed": [
+            "dui-frente-con-gps.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-16-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 68 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:50:18.935Z"
+    },
+    "file-17": {
+      "kind": "file_case",
+      "index": 17,
+      "file": "formatos/dui-diminuta.png",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:50:18.937Z",
+      "application_id": "6350bd38-f24f-44d1-98a2-83cc205cd7f5",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-diminuta.png"
+          ],
+          "listed": [
+            "dui-diminuta.png"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-17-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 69 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:50:26.356Z"
+    },
+    "file-18": {
+      "kind": "file_case",
+      "index": 18,
+      "file": "formatos/dui-ambos-lados.pdf",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:50:26.358Z",
+      "application_id": "ca1d9531-58a9-46d4-8c7e-c206d3b2c552",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-ambos-lados.pdf"
+          ],
+          "listed": [
+            "dui-ambos-lados.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-18-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 70 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:50:33.731Z"
+    },
+    "file-19": {
+      "kind": "file_case",
+      "index": 19,
+      "file": "formatos/constancia-vectorial.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:50:33.733Z",
+      "application_id": "7ccd1773-1bc3-41a7-ae29-225d6d60f1ef",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-vectorial.pdf"
+          ],
+          "listed": [
+            "constancia-vectorial.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-19-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 71 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:50:44.104Z"
+    },
+    "file-20": {
+      "kind": "file_case",
+      "index": 20,
+      "file": "formatos/constancia-escaneada.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:50:44.106Z",
+      "application_id": "499211f1-aa3e-451f-a101-57659820479b",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-escaneada.pdf"
+          ],
+          "listed": [
+            "constancia-escaneada.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-20-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 72 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:50:54.834Z"
+    },
+    "file-21": {
+      "kind": "file_case",
+      "index": 21,
+      "file": "formatos/constancia-2-paginas.tif",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:50:54.837Z",
+      "application_id": "f9a78320-fab0-499c-9dfb-35c67204e437",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-2-paginas.tif"
+          ],
+          "listed": [
+            "constancia-2-paginas.tif (página 1)"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-21-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 73 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:51:05.283Z"
+    },
+    "file-22": {
+      "kind": "file_case",
+      "index": 22,
+      "file": "formatos/constancia-foto.jpg",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:51:05.285Z",
+      "application_id": "7bf5c437-e74a-4a9e-bc5a-fb0df54532a3",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-foto.jpg"
+          ],
+          "listed": [
+            "constancia-foto.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-22-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 74 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:51:15.658Z"
+    },
+    "file-23": {
+      "kind": "file_case",
+      "index": 23,
+      "file": "formatos/jpeg-con-extension.png",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:51:15.660Z",
+      "application_id": "954571e2-2af5-4214-b743-a0daa85a526c",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "jpeg-con-extension.png"
+          ],
+          "listed": [
+            "jpeg-con-extension.png"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-23-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 75 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:51:23.024Z"
+    },
+    "file-24": {
+      "kind": "file_case",
+      "index": 24,
+      "file": "formatos/png-con-extension.jpg",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:51:23.026Z",
+      "application_id": "9d7b17e7-6ebd-4b4a-8cd5-cce6905df655",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "png-con-extension.jpg"
+          ],
+          "listed": [
+            "png-con-extension.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-24-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 76 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:51:30.432Z"
+    },
+    "file-25": {
+      "kind": "file_case",
+      "index": 25,
+      "file": "formatos/png-con-extension.pdf",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:51:30.434Z",
+      "application_id": "f05bfa14-7bca-40de-92a4-4fc5089cc6e3",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "png-con-extension.pdf"
+          ],
+          "listed": [],
+          "said": [
+            "png-con-extension.pdf dice ser un PDF pero no lo es. Ábrelo y guárdalo de nuevo como PDF."
+          ]
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": [
+            "png-con-extension.pdf dice ser un PDF pero no lo es. Ábrelo y guárdalo de nuevo como PDF."
+          ]
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-25-form.png"
+      ],
+      "send_disabled": "Para enviarla falta: DUI. Puedes guardarla como borrador y adjuntarlos después.",
+      "saved_as": "draft",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Borrador N.º 77 guardado con 1 documento.",
+        "png-con-extension.pdf dice ser un PDF pero no lo es. Ábrelo y guárdalo de nuevo como PDF."
+      ],
+      "finished_at": "2026-12-01T05:51:37.610Z"
+    },
+    "file-26": {
+      "kind": "file_case",
+      "index": 26,
+      "file": "maliciosos/constancia-html-disfrazada.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:51:37.612Z",
+      "application_id": "49d1960a-e4f9-453a-813c-fb72daf06983",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-html-disfrazada.pdf"
+          ],
+          "listed": [],
+          "said": [
+            "constancia-html-disfrazada.pdf dice ser un PDF pero no lo es. Ábrelo y guárdalo de nuevo como PDF."
+          ]
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": [
+            "constancia-html-disfrazada.pdf dice ser un PDF pero no lo es. Ábrelo y guárdalo de nuevo como PDF."
+          ]
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-26-form.png"
+      ],
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después.",
+      "saved_as": "draft",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Borrador N.º 78 guardado con 1 documento.",
+        "constancia-html-disfrazada.pdf dice ser un PDF pero no lo es. Ábrelo y guárdalo de nuevo como PDF."
+      ],
+      "finished_at": "2026-12-01T05:51:48.124Z"
+    },
+    "file-27": {
+      "kind": "file_case",
+      "index": 27,
+      "file": "maliciosos/dui-vectorial.svg",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:51:48.126Z",
+      "application_id": "e0347922-e311-43e5-bf58-ba4df4c8fb5d",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "dui-vectorial.svg"
+          ],
+          "listed": [],
+          "said": [
+            "dui-vectorial.svg no se pudo abrir como imagen: puede estar dañado o en un formato poco común. Ábrelo en el teléfono o la computadora y expórtalo como JPG o PDF."
+          ]
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": [
+            "dui-vectorial.svg no se pudo abrir como imagen: puede estar dañado o en un formato poco común. Ábrelo en el teléfono o la computadora y expórtalo como JPG o PDF."
+          ]
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-27-form.png"
+      ],
+      "send_disabled": "Para enviarla falta: DUI. Puedes guardarla como borrador y adjuntarlos después.",
+      "saved_as": "draft",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Borrador N.º 79 guardado con 1 documento.",
+        "dui-vectorial.svg no se pudo abrir como imagen: puede estar dañado o en un formato poco común. Ábrelo en el teléfono o la computadora y expórtalo como JPG o PDF."
+      ],
+      "finished_at": "2026-12-01T05:51:55.333Z"
+    },
+    "file-28": {
+      "kind": "file_case",
+      "index": 28,
+      "file": "maliciosos/constancia-con-javascript.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:51:55.335Z",
+      "application_id": "57cbbd21-dda7-4253-bd06-88d1ea568479",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-con-javascript.pdf"
+          ],
+          "listed": [
+            "constancia-con-javascript.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-28-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 80 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:52:06.007Z"
+    },
+    "file-29": {
+      "kind": "file_case",
+      "index": 29,
+      "file": "maliciosos/constancia-cifrada.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:52:06.009Z",
+      "application_id": "bfa28647-bf94-4d0c-b5c6-ab532fa32274",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-cifrada.pdf"
+          ],
+          "listed": [
+            "constancia-cifrada.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-29-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 81 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:52:16.373Z"
+    },
+    "file-30": {
+      "kind": "file_case",
+      "index": 30,
+      "file": "maliciosos/constancia-corrupta.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:52:16.375Z",
+      "application_id": "5d17c585-3393-4bcb-a376-921776c6a202",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-corrupta.pdf"
+          ],
+          "listed": [
+            "constancia-corrupta.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-30-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 82 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:52:26.746Z"
+    },
+    "file-31": {
+      "kind": "file_case",
+      "index": 31,
+      "file": "maliciosos/vacio.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:52:26.748Z",
+      "application_id": "64eb1e12-daf2-4830-8629-e8ad77b05e8d",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "vacio.pdf"
+          ],
+          "listed": [],
+          "said": [
+            "vacio.pdf está vacío."
+          ]
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": [
+            "vacio.pdf está vacío."
+          ]
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-31-form.png"
+      ],
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después.",
+      "saved_as": "draft",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Borrador N.º 83 guardado con 1 documento.",
+        "vacio.pdf está vacío."
+      ],
+      "finished_at": "2026-12-01T05:52:36.885Z"
+    },
+    "file-32": {
+      "kind": "file_case",
+      "index": 32,
+      "file": "maliciosos/bomba-de-pixeles-20000x20000.png",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:52:36.887Z",
+      "application_id": "24d6f456-1609-4154-9b61-9e85c674fffe",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "bomba-de-pixeles-20000x20000.png"
+          ],
+          "listed": [
+            "bomba-de-pixeles-20000x20000.png"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-32-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 84 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:52:44.295Z"
+    },
+    "file-33": {
+      "kind": "file_case",
+      "index": 33,
+      "file": "maliciosos/constancia-metadatos-inyeccion.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:52:44.297Z",
+      "application_id": "6d359f79-28ca-4453-8b61-7086e39d2cf1",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-metadatos-inyeccion.pdf"
+          ],
+          "listed": [
+            "constancia-metadatos-inyeccion.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-33-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 85 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:52:54.719Z"
+    },
+    "file-34": {
+      "kind": "file_case",
+      "index": 34,
+      "file": "maliciosos/constancia-‮exe.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:52:54.721Z",
+      "application_id": "b517da88-b43c-45f0-ba86-5d8e9489475b",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-‮exe.pdf"
+          ],
+          "listed": [
+            "constancia-‮exe.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-34-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 86 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:53:05.133Z"
+    },
+    "file-35": {
+      "kind": "file_case",
+      "index": 35,
+      "file": "maliciosos/constancia'; DROP TABLE documents;--.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:53:05.136Z",
+      "application_id": "a39d6fee-2737-414b-bff3-37f6e7d9787b",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia'; DROP TABLE documents;--.pdf"
+          ],
+          "listed": [
+            "constancia'; DROP TABLE documents;--.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-35-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 87 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:53:15.515Z"
+    },
+    "file-36": {
+      "kind": "file_case",
+      "index": 36,
+      "file": "maliciosos/constancia-de-salario-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-final.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:53:15.518Z",
+      "application_id": "a77b0741-d937-4ca0-a9db-9cde24a939d5",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-de-salario-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-final.pdf"
+          ],
+          "listed": [
+            "constancia-de-salario-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-ñandú-é-ü-final.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-36-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 88 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:53:25.942Z"
+    },
+    "file-37": {
+      "kind": "file_case",
+      "index": 37,
+      "file": "maliciosos/constancia.docx",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:53:25.944Z",
+      "application_id": "0d4c19fd-9eea-4730-876b-cfff9bfdce18",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia.docx"
+          ],
+          "listed": [],
+          "said": [
+            "constancia.docx no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF."
+          ]
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": [
+            "constancia.docx no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF."
+          ]
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-37-form.png"
+      ],
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después.",
+      "saved_as": "draft",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Borrador N.º 89 guardado con 1 documento.",
+        "constancia.docx no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF."
+      ],
+      "finished_at": "2026-12-01T05:53:36.090Z"
+    },
+    "file-38": {
+      "kind": "file_case",
+      "index": 38,
+      "file": "maliciosos/planilla.xlsx",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:53:36.092Z",
+      "application_id": "2cf03b03-11d3-4a0b-9030-e87a38618690",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "planilla.xlsx"
+          ],
+          "listed": [],
+          "said": [
+            "planilla.xlsx no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF."
+          ]
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": [
+            "planilla.xlsx no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF."
+          ]
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-38-form.png"
+      ],
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después.",
+      "saved_as": "draft",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Borrador N.º 90 guardado con 1 documento.",
+        "planilla.xlsx no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF."
+      ],
+      "finished_at": "2026-12-01T05:53:46.242Z"
+    },
+    "file-39": {
+      "kind": "file_case",
+      "index": 39,
+      "file": "maliciosos/notas.txt",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:53:46.245Z",
+      "application_id": "5b66c8a8-e498-4e10-a246-5befeea19d65",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "notas.txt"
+          ],
+          "listed": [],
+          "said": [
+            "notas.txt no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF."
+          ]
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": [
+            "notas.txt no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF."
+          ]
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-39-form.png"
+      ],
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después.",
+      "saved_as": "draft",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Borrador N.º 91 guardado con 1 documento.",
+        "notas.txt no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF."
+      ],
+      "finished_at": "2026-12-01T05:53:56.340Z"
+    },
+    "file-40": {
+      "kind": "file_case",
+      "index": 40,
+      "file": "maliciosos/documentos.zip",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:53:56.342Z",
+      "application_id": "6dfca0a8-4645-44c5-bc57-931820ad0c17",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "documentos.zip"
+          ],
+          "listed": [],
+          "said": [
+            "documentos.zip no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF."
+          ]
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": [
+            "documentos.zip no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF."
+          ]
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-40-form.png"
+      ],
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después.",
+      "saved_as": "draft",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Borrador N.º 92 guardado con 1 documento.",
+        "documentos.zip no es una foto ni un PDF. Se aceptan fotos y escaneos en cualquier formato de imagen, y PDF."
+      ],
+      "finished_at": "2026-12-01T05:54:06.560Z"
+    },
+    "file-41": {
+      "kind": "file_case",
+      "index": 41,
+      "file": "limites/lote-21-fotos/",
+      "upload_as": null,
+      "started_at": "2026-12-01T05:54:06.562Z",
+      "application_id": "b55cdfaf-1d1a-4b05-b89b-939bbb7adca4",
+      "attached": [
+        {
+          "row": "other",
+          "files": [
+            "foto-01.jpg",
+            "foto-02.jpg",
+            "foto-03.jpg",
+            "foto-04.jpg",
+            "foto-05.jpg",
+            "foto-06.jpg",
+            "foto-07.jpg",
+            "foto-08.jpg",
+            "foto-09.jpg",
+            "foto-10.jpg",
+            "foto-11.jpg",
+            "foto-12.jpg",
+            "foto-13.jpg",
+            "foto-14.jpg",
+            "foto-15.jpg",
+            "foto-16.jpg",
+            "foto-17.jpg",
+            "foto-18.jpg",
+            "foto-19.jpg",
+            "foto-20.jpg",
+            "foto-21.jpg"
+          ],
+          "listed": [
+            "foto-01.jpg",
+            "foto-02.jpg",
+            "foto-03.jpg",
+            "foto-04.jpg",
+            "foto-05.jpg",
+            "foto-06.jpg",
+            "foto-07.jpg",
+            "foto-08.jpg",
+            "foto-09.jpg",
+            "foto-10.jpg",
+            "foto-11.jpg",
+            "foto-12.jpg",
+            "foto-13.jpg",
+            "foto-14.jpg",
+            "foto-15.jpg",
+            "foto-16.jpg",
+            "foto-17.jpg",
+            "foto-18.jpg",
+            "foto-19.jpg",
+            "foto-20.jpg",
+            "foto-21.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-41-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 93 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:54:24.524Z"
+    },
+    "file-42": {
+      "kind": "file_case",
+      "index": 42,
+      "file": "limites/constancia-escaneada-8mb.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:54:24.526Z",
+      "application_id": "eda62a55-b1d3-4077-96f6-dcfd2a307b43",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-escaneada-8mb.pdf"
+          ],
+          "listed": [
+            "constancia-escaneada-8mb.pdf"
+          ],
+          "said": []
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-42-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 94 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:54:35.006Z"
+    },
+    "file-43": {
+      "kind": "file_case",
+      "index": 43,
+      "file": "limites/constancia-escaneada-25mb.pdf",
+      "upload_as": "proof_of_income",
+      "started_at": "2026-12-01T05:54:35.008Z",
+      "application_id": "02bff774-8d89-47e8-9ff4-f9c7dc020699",
+      "attached": [
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-escaneada-25mb.pdf"
+          ],
+          "listed": [],
+          "said": [
+            "constancia-escaneada-25mb.pdf pesa 24.1 MB y un PDF puede pesar hasta 20 MB. Divídelo en partes o escanéalo a menor resolución."
+          ]
+        },
+        {
+          "row": "national_id",
+          "files": [
+            "dui-frente.png",
+            "dui-reverso.png"
+          ],
+          "listed": [
+            "dui-anverso-y-reverso.jpg"
+          ],
+          "said": [
+            "constancia-escaneada-25mb.pdf pesa 24.1 MB y un PDF puede pesar hasta 20 MB. Divídelo en partes o escanéalo a menor resolución."
+          ]
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-43-form.png"
+      ],
+      "send_disabled": "Para enviarla falta: Constancia de ingresos. Puedes guardarla como borrador y adjuntarlos después.",
+      "saved_as": "draft",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Borrador N.º 95 guardado con 1 documento.",
+        "constancia-escaneada-25mb.pdf pesa 24.1 MB y un PDF puede pesar hasta 20 MB. Divídelo en partes o escanéalo a menor resolución."
+      ],
+      "finished_at": "2026-12-01T05:54:45.221Z"
+    },
+    "file-44": {
+      "kind": "file_case",
+      "index": 44,
+      "file": "limites/foto-dui-12mb.jpg",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:54:45.223Z",
+      "application_id": "cfca58f7-a11b-40da-a958-5537b75c8462",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "foto-dui-12mb.jpg"
+          ],
+          "listed": [
+            "foto-dui-12mb.jpg"
+          ],
+          "said": []
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": []
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-44-form.png"
+      ],
+      "saved_as": "sent",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Solicitud N.º 96 enviada. Se puntúa en cuanto terminen de leerse sus documentos; la tabla se actualiza sola."
+      ],
+      "finished_at": "2026-12-01T05:54:52.613Z"
+    },
+    "file-45": {
+      "kind": "file_case",
+      "index": 45,
+      "file": "limites/foto-ruido-48mb.png",
+      "upload_as": "national_id",
+      "started_at": "2026-12-01T05:54:52.616Z",
+      "application_id": "931dd1cd-6745-4ba5-adc0-8359cde49f26",
+      "attached": [
+        {
+          "row": "national_id",
+          "files": [
+            "foto-ruido-48mb.png"
+          ],
+          "listed": [],
+          "said": [
+            "foto-ruido-48mb.png pesa 47.8 MB y una foto puede pesar hasta 40 MB."
+          ]
+        },
+        {
+          "row": "proof_of_income",
+          "files": [
+            "constancia-salario.pdf"
+          ],
+          "listed": [
+            "constancia-salario.pdf"
+          ],
+          "said": [
+            "foto-ruido-48mb.png pesa 47.8 MB y una foto puede pesar hasta 40 MB."
+          ]
+        }
+      ],
+      "notes": [],
+      "shots": [
+        "files/shots/file-45-form.png"
+      ],
+      "send_disabled": "Para enviarla falta: DUI. Puedes guardarla como borrador y adjuntarlos después.",
+      "saved_as": "draft",
+      "after_submit_said": [
+        "Extrayendo y puntuando en segundo plano. Esta pantalla se actualiza sola.",
+        "Borrador N.º 97 guardado con 1 documento.",
+        "foto-ruido-48mb.png pesa 47.8 MB y una foto puede pesar hasta 40 MB."
+      ],
+      "finished_at": "2026-12-01T05:54:59.820Z"
+    }
+  }
+}

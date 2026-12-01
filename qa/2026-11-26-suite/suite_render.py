@@ -165,6 +165,19 @@ def _signature(d: ImageDraw.ImageDraw, x: int, y: int, name: str, size: int = 34
     d.text((x, y), text, font=font("segoesc.ttf", size), fill="#1b2a6b")
 
 
+def _fit(d: ImageDraw.ImageDraw, text: str, face: str, size: int, max_width: int, min_size: int = 16):
+    """The largest size up to `size` at which `text` fits `max_width`.
+
+    A real card never prints a value past its edge. On 2026-11-30 an address
+    drawn off the card («…CONDOMINIO VISTA REAL, APTO.» with the number cut)
+    was flagged by the extraction agent as truncated, and an honest persona
+    (H06, and R05) was blocked for it: the suite's fault, not the product's.
+    """
+    while size > min_size and d.textlength(text, font=font(face, size)) > max_width:
+        size -= 1
+    return font(face, size)
+
+
 def dui_front(p, *, number: str | None = None, watermark: str | None = None,
               photo_swap: bool = False, dob_font_mismatch: bool = False,
               name_font_mismatch: bool = False) -> Image.Image:
@@ -204,7 +217,7 @@ def dui_front(p, *, number: str | None = None, watermark: str | None = None,
             d.rectangle([x - 2, y + 20, x + 640, y + 56], fill="#f2f5f7")
             d.text((x + 2, y + 24), v, font=font("verdanab.ttf", 25), fill="#161616")
         else:
-            d.text((x, y + 22), v, font=value, fill="#111111")
+            d.text((x, y + 22), v, font=_fit(d, v, "arialbd.ttf", 27, img.width - x - 40), fill="#111111")
         y += 64
 
     d.text((48, 478), "NÚMERO DE DUI", font=label, fill="#4a6278")
@@ -225,7 +238,6 @@ def dui_front(p, *, number: str | None = None, watermark: str | None = None,
 def dui_back(p, *, number: str | None = None, watermark: str | None = None) -> Image.Image:
     img, d = _card_base("DOCUMENTO ÚNICO DE IDENTIDAD · REVERSO", title_size=30)
     label = font("arial.ttf", 19)
-    value = font("arialbd.ttf", 26)
     rows = [
         ("DIRECCIÓN DE RESIDENCIA", p.address.upper()),
         ("MUNICIPIO", p.municipio.upper()),
@@ -236,7 +248,7 @@ def dui_back(p, *, number: str | None = None, watermark: str | None = None) -> I
     x, y = 48, 128
     for k, v in rows:
         d.text((x, y), k, font=label, fill="#4a6278")
-        d.text((x, y + 22), v, font=value, fill="#111111")
+        d.text((x, y + 22), v, font=_fit(d, v, "arialbd.ttf", 26, img.width - x - 40), fill="#111111")
         y += 70
     d.text((48, 500), "NÚMERO DE DUI", font=label, fill="#4a6278")
     d.text((48, 522), number or p.dui, font=font("arialbd.ttf", 34), fill="#111111")

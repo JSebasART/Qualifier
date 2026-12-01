@@ -1,0 +1,3 @@
+# A test run regenerates the suite for its own date here (make_suite.py --as-of
+# DAY --out runs/DAY/files); the generator rebuilds it, so only the results are kept.
+runs/*/files/
