@@ -106,6 +106,10 @@ To tell which `web` build is live, look for UI text — the Spanish sign-in says
 
 ## Promote develop to main
 
+**Blocked since 2026-11-29:** GitHub suspended the account the repos live under,
+so no push reaches Render. Until that is resolved, run current code locally
+(§ "Local development").
+
 This deploys: Render rebuilds each service on a push to `main`. Pushes run in
 deploy order — `docs` and `db` deploy nothing, then grading-engine, the
 orchestrator and web.
@@ -461,21 +465,58 @@ For a new dev or demo project (`BLK-4`), or disaster recovery.
 
 ## Local development
 
-**Not against production.** The only Supabase project is production, and a
-local orchestrator with `WORKER_MODE=embedded` consumes the production queue.
-Create a dev project first (above).
+**The whole product, in Docker (since 2026-11-29): `local/`.** Use this
+first. GitHub suspended the account Render deploys from, so this is the way
+to run current code. Steps are in [`local/README.md`](local/README.md):
 
-```bash
-cd db && npm install && npm run db:start && npm run db:reset
-```
+1. install WSL 2 and Docker Desktop;
+2. copy `local/env.example` to `local/.env` and add `ANTHROPIC_API_KEY`;
+3. run `.\local\qualifier.ps1 up`, then `.\local\qualifier.ps1 accounts`.
+   `accounts` takes QA's `TEST_ACCOUNTS_PASSWORD` from the workspace `.env`
+   and asks only when that variable is missing.
+4. `.\local\qualifier.ps1 test` runs the pgTAP suite against the local
+   database; every file rolls back.
 
-This requires Docker: the Supabase CLI runs Postgres, Auth and Storage in
-containers. Then, in each service, fill `.env` (`web`: `.env.local`) and run
-`npm install && npm run dev`.
+How it fits together:
+- **Supabase** is the CLI's own stack (`npx supabase@2.122.1 start` in
+  `db/`). It applies every migration and `seed.sql`, with Postgres 17 as in
+  production. Realtime, Edge Functions and Analytics are off in
+  `db/supabase/config.toml`: nothing uses them, and Analytics needs Docker's
+  daemon over TCP on Windows.
+- **The three services** are in `local/docker-compose.yml`, built from their
+  own Dockerfiles and joined to the CLI's network `supabase_network_qualifier`.
+  The orchestrator talks to `supabase_db_qualifier:5432` and
+  `supabase_kong_qualifier:8000` directly.
+- **web's bundle** inlines `http://127.0.0.1:54321`, the address the browser
+  uses. `local/web-start.mjs` forwards that same address inside the web
+  container to the gateway, so server code and the browser share one origin
+  (signed Storage URLs, CSP).
+- **`qualifier.ps1`** reads the keys from `supabase status -o env` into
+  `local/.env.generated` (git-ignored). It generates `SERVICE_AUTH_TOKEN` once
+  and keeps it.
+- **Turnstile** uses Cloudflare's published always-pass test keys, so the
+  consent page works locally. Mail stays off unless `MAIL_API_KEY` is set.
+- **Never point this orchestrator at production.** It consumes whatever
+  queue its database holds.
 
-To only look at `web`, without Docker or a dev project: `cd web && npm run
-e2e:harness` (§ "Screen tests"). It runs the real schema in memory, with
-sign-in by role and no AI.
+- **Supabase's ports (54321–54324) listen on every interface**, the database
+  included, with its default `postgres` password. Windows Firewall blocks
+  them on a Public network with no Docker rule. `local/README.md` gives the
+  Docker Engine `"ip": "127.0.0.1"` setting that would close them; it has not
+  been tried.
+
+Verified 2026-11-29/30 (STATUS.md § "GitHub suspended"):
+- `up` exits 0: in about 6 minutes the first time, 70 seconds after a
+  reboot;
+- the 7 accounts sign in;
+- the pgTAP suite passes;
+- QA persona L01 was read and scored end to end with a real model;
+- Plan 5's classifier cut persona B01's single PDF into its four documents.
+
+**Without the stack.** The CLI alone: `cd db && npm run db:start`. To only
+look at `web`, without Docker: `cd web && npm run e2e:harness`
+(§ "Screen tests"). It runs the real schema in memory, with sign-in by role
+and no AI.
 
 ## Tests
 

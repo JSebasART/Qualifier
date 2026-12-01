@@ -1,4 +1,4 @@
-# Status — verified 2026-11-24
+# Status — verified 2026-11-29
 
 One snapshot of what is true now. Until 2026-11-15 this file was a dated log
 of every deploy since 2026-09-06 (1,300 lines). That log is in git history:
@@ -13,6 +13,89 @@ into one profile with provenance, enforces El Salvador's data-protection law
 (LPDP) in the database, and sends the profile to a CRM. There is no paying
 customer and no real applicant data yet; the two tenants hold demo and QA
 data.
+
+## GitHub suspended: nothing can be promoted (2026-11-29)
+
+Every fetch and push answers *«Your account is suspended»*. SSH still
+authenticates as `JSebasART`, but the account is suspended, and the repos and
+profile return 404.
+
+Consequences:
+- **Render** deploys from those repos, so the deployed services stay at the
+  commits in "Services" above: web `7b583e6`, ai-orchestrator `5c9fc1f`.
+- **Plan 5 code is not deployed.** The local `develop` branches are pushed up
+  to 2026-11-26.
+- **Plan 5 migration is applied** to production (2026-11-27), which the
+  deployed code works with (see "Plan 5").
+- **Git keeps working locally.** Commits stay on this machine, so keep a
+  bundle or a second remote (`local/README.md`, "Git sin GitHub").
+
+**The way to run current code is now local**: `local/` in this repo runs
+Supabase, grading-engine, ai-orchestrator and web in Docker, with one command
+(`local/README.md`; RUNBOOK.md § "Local development").
+
+**First run, 2026-11-29** (Docker Desktop 29.9.3, WSL 2): `qualifier.ps1 up`
+exited 0 in about 6 minutes.
+- **Supabase:** all migrations through Plan 5 and the seed applied on
+  Postgres 17. The database holds 2 tenants, 15 applications, 77 field rules
+  and 3 buckets.
+- **Services:** all three images built; grading-engine and ai-orchestrator
+  report healthy.
+- **Checked by hand:**
+  - `/health` 200 on both services; `/health/queue` 200 with the worker
+    draining the seed's jobs;
+  - Auth, Studio and the sign-in page load;
+  - web's tunnel reaches Auth from inside its container;
+  - the browser reaches Auth with no CORS or CSP block (a wrong password
+    answers `invalid_credentials`);
+  - the orchestrator reaches Storage and the engine.
+- **Accounts:** the 7 `@claude.test` accounts exist locally, created by
+  `qualifier.ps1 accounts` with QA's `TEST_ACCOUNTS_PASSWORD` from the
+  workspace `.env`. All 7 sign in. Through RLS, seguros sees 9 applications,
+  medico 6 and the superadmin 15.
+- **pgTAP against the local database:** `qualifier.ps1 test` passes 3,511
+  assertions in 49 files. Six failed on the first run, all from test
+  fragility, fixed in `db` (uncommitted):
+  - `sign_in_audit` 6–8: sessions inserted without an id. GoTrue 2.197's
+    `auth.sessions.id` has no default.
+  - `crm_retention_files` 36–37: due dates set with UTC `current_date`, while
+    the metrics count in El Salvador's calendar. They fail from 18:00 local
+    time.
+  - `analytics_replica` 31: `bmi` matched "submitted", which two seed
+    applications carry. CI also loads the seed, so it likely fails there too
+    (not verified: CI is not readable from here).
+- **Anthropic key replaced, 2026-11-30.** The key in
+  `qualifier-secrets.env.txt` (SHA-256 prefix `4f74e969`, also in
+  `render-blocks.env`) answered `401 invalid x-api-key`. The owner put a new
+  one (`8837239d`) in that file and in `local/.env`, and all three models
+  answer 200. Whether the deployed orchestrator used the old key is unknown;
+  Render's logs show no authentication errors since 2026-11-25.
+- **Reading and scoring, end to end (2026-11-30).**
+  - **QA persona L01** (`run_suite.mjs personas --codes L01` with
+    `QA_BASE_URL=http://localhost:3000`), application `b26f5261`. It was
+    sent, every document read, and scored in about 45 s.
+    - Identity matched on national id, name and date of birth.
+    - Income USD 3,200 was read at 0.98 confidence; the narrative is in
+      Spanish.
+    - Decision approve, tier Preferente, as MATRIX expects.
+    - Final score 87.3, not MATRIX's 100: the local seed has playbook v1
+      (`age_score`, `income_adequacy`), not production's.
+    - A case was opened.
+  - **Plan 5 intake, QA persona B01's file.** `expediente-completo.pdf` went
+    into «Subir documentos» on a draft (`44ca5012`) with «Detectar
+    automáticamente».
+    - The classifier cut the one PDF into four documents in 10 s (USD 0.023):
+      a DUI (both sides on one page), a salary constancia, a loan statement
+      and «Otro» for a supermarket receipt. That is MATRIX's expectation.
+    - All four were read.
+  - The suite still skips `plan5_only` personas when every file lacks a
+    type, because production has no intake area. B01 was driven by a
+    scratch script instead.
+- **Found on that run:**
+  - Supabase's ports listen on all interfaces. Windows Firewall blocks them
+    today (Public profile, no Docker rule). `local/README.md` gives the
+    Docker Engine `"ip"` setting that would close them.
+  - `public.ecr.aws` rate-limits anonymous pulls; the CLI retried on its own.
 
 ## Services
 
@@ -35,7 +118,7 @@ serves the Spanish sign-in, signed-out routes redirect to it, both services'
 
 | Project | Ref | Ledger rows |
 | --- | --- | --- |
-| Production | `jskuoazhcgfyetxrmxyi` | 52 |
+| Production | `jskuoazhcgfyetxrmxyi` | 54 (2026-11-27) |
 | Development | `vtcrbrajexbsberrqwvo` | 63 |
 
 Every migration since Plan 1 was replayed locally, rehearsed in a rolled-back
@@ -418,7 +501,8 @@ in `db`, `web` and `docs`, plus the umbrella's `main`:
 
 **Committed on `develop`, not pushed, not deployed: `db` `9422e8e`,
 `ai-orchestrator` `b321368`, `web` `cd2e284`, `docs` `dcaa6d6`. Migration
-`20261124000100` is applied nowhere.**
+`20261124000100` is applied to production (2026-11-27); dev was rehearsed
+only.**
 Six changes the owner asked for. Design record:
 [`plans/05-ingreso-cartas-datos.md`](plans/05-ingreso-cartas-datos.md).
 
@@ -484,13 +568,97 @@ Six changes the owner asked for. Design record:
 - the image build of either lockfile.
 
 **To ship, in order:**
-1. Push `develop` in `db`, `ai-orchestrator`, `web` and `docs` (committed
-   2026-11-24).
-2. Rehearse the migration on dev, then production, in a rolled-back
-   transaction, and apply it with the md5 guard. It re-derives production's
-   facts once (`apply_client_field_rules`).
+1. ~~Push `develop` in `db`, `ai-orchestrator`, `web` and `docs`.~~ Done
+   2026-11-26.
+2. ~~Rehearse on dev, then production, and apply.~~ Rehearsed 2026-11-27 on
+   both, each in one rolled-back transaction; applied to production the same
+   day with the md5 guard (evidence below).
 3. Promote `db`, then `ai-orchestrator`, then `web`. web's intake calls the
    orchestrator's new route; before that, a batch waits for the sweep.
+
+**Applied to production, 2026-11-27 ~19:01 UTC.** It went through
+`apply_migration`, wrapped in a `do` block that ran the staged text only if
+its md5 (`003b1431…`) and length matched the file at `db` `9422e8e`.
+
+Checked on production after the apply:
+- **Ledger:** 54 rows; the last is `20261127190143 document_intake_letters_field_rules`.
+- **Tables:** `tenant_letter_settings` (0 rows: every company is off) and
+  `client_field_rules` (77 platform rules); 43 platform attributes.
+- **Columns and triggers:** the three new `documents` columns;
+  `documents_origin_guard` and `case_decisions_queue_letter`.
+- **Grants, as designed:**
+  - service role only: `materialize_document_batch`,
+    `decision_letter_delivery`, `refuse_decision_letter`,
+    `apply_client_field_rules`;
+  - executable by nobody: `queue_decision_letter`;
+  - staff: `save_letter_settings`, `send_decision_letter`,
+    `take_out_of_batch`;
+  - `anon` reads neither new table; `authenticated` writes neither.
+- **Invariants:**
+  - 0 `SECURITY DEFINER` functions executable by `anon`;
+  - 0 `anon` write grants;
+  - 0 public tables without RLS;
+  - 6 of 6 privacy `*_base` functions;
+  - bucket limit 20 MiB.
+- **Data:** current client facts 297 → 229, unmapped document facts
+  138 → 50, 10 facts in the two new attributes, 17 profiles. These are the
+  rehearsal's numbers.
+- **Security advisor:** the only new findings are the three staff RPCs above,
+  under `authenticated_security_definer_function_executable`, as for every
+  other staff RPC. Nothing else is new: the five internal tables with RLS and
+  no policy, pgmq's mutable search paths and leaked-password protection
+  (owner checklist) were all there before.
+
+The deployed `main` code (web `7b583e6`, ai-orchestrator `5c9fc1f`) works
+with this schema:
+- staff uploads still insert `uploaded` rows, which the policy admits;
+- no company has letters on, so the decision trigger does nothing;
+- `record_document_facts()` adds `dropped` only when it drops something.
+
+Production can therefore run on the new schema until `db`, `ai-orchestrator`
+and `web` are promoted. Dev was rehearsed but not applied: its ledger is
+still 63 rows and it lacks the three earlier migrations too. The staged
+chunks (`p5_*` in `_staging.chunks`) are still on both projects.
+
+**Rehearsal, 2026-11-27.** The files were uploaded in md5-checked chunks from
+`db` `9422e8e`: the migration `003b1431…`, 57,925 characters, and the suite.
+`qualifier-dev` was paused and was restored for this.
+
+| | dev (`vtcrbrajexbsberrqwvo`) | production (`jskuoazhcgfyetxrmxyi`) |
+| --- | --- | --- |
+| Ran | its 3 missing migrations (`tenant_setup_status`, `answer_case_info_request`, `privacy_testing_mode`), then Plan 5 | Plan 5 (its ledger already has the other three: 53 rows) |
+| `document_intake_letters_test` | 49/49 | 49/49 |
+| `SECURITY DEFINER` executable by `anon` | 0 | 0 |
+| `anon` write grants | 0 | 0 |
+| Public tables without RLS | 0 | 0 |
+| Personal-data tables missing from `personal_data_stores` | none | none |
+| Privacy `*_base` functions | — | 6 of 6 |
+| Bucket limit | 20 MiB | 20 MiB |
+| Current client facts | 0 → 0 | 297 → 229 |
+| «Otros datos de documentos» (unmapped document facts) | 0 → 0 | 138 → 50 |
+
+Both projects were left as they were. Dev's ledger is still at 63 rows, with
+no new tables and the bucket at 5 MiB.
+
+On production, the rules map 21 values into the profile:
+- `place_of_birth` ×5, `sex` ×4 and `gender` ×1 (into the two new
+  attributes);
+- `dui_number` ×3;
+- `employer_name` ×2, `employment_start_date` ×2, `hire_date` ×1;
+- `district_municipality`, `marital_status` and `profession`, ×1 each.
+
+What stays under «Otros datos» is the documents' own content. Some keys are
+there on purpose:
+- `proof_of_income.department` ×3 has no rule: a payroll department is not
+  an address;
+- `patient_sex`, `mrz_sex` and `mrz_nationality` stay where the client has
+  no sex or nationality on record yet: they are only dropped when the
+  attribute is already known.
+
+The rest is the documents' own data:
+- blood pressure ×6 and last visit ×5;
+- cholesterol, haemoglobin and other lab values;
+- contract type ×3 and employer address ×3.
 
 **Open questions for the owner:**
 - `heic-to` is LGPL-3.0, loaded unmodified as its own chunk. Legal should

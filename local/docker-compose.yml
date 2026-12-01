@@ -1,0 +1,112 @@
+# Qualifier on one machine (2026-11-29).
+#
+# GitHub suspended the account the repos and Render deploy from, so nothing can
+# be promoted; this runs the whole product locally instead. Two halves:
+#
+#   - Supabase (Postgres, Auth, Storage, PostgREST, Studio): the Supabase CLI's
+#     own Docker stack, started by qualifier.ps1 from db/supabase. It applies
+#     every migration and the seed, exactly as a new project would get them.
+#   - The three services, below, built from the same Dockerfiles Render uses,
+#     joined to the CLI's network to reach the database and the API gateway.
+#
+# Do not run this directly: qualifier.ps1 starts Supabase first and writes the
+# keys this file reads into .env.generated. `.\qualifier.ps1 up`.
+#
+# Everything listens on 127.0.0.1 only. The browser reaches Supabase on
+# http://127.0.0.1:54321, the address the CLI publishes and the one inlined
+# into web's bundle at build time (NEXT_PUBLIC_* are build arguments, CLAUDE.md).
+
+name: qualifier-local
+
+networks:
+  # Created by `supabase start` for project_id "qualifier" (db/supabase/config.toml).
+  supabase:
+    name: supabase_network_qualifier
+    external: true
+
+services:
+  grading-engine:
+    build: ../grading-engine
+    environment:
+      PORT: "4001"
+      LOG_LEVEL: info
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?run .\qualifier.ps1 up}
+    ports:
+      - "127.0.0.1:4001:4001"
+    restart: unless-stopped
+
+  ai-orchestrator:
+    build: ../ai-orchestrator
+    depends_on:
+      grading-engine:
+        condition: service_healthy
+    environment:
+      PORT: "4002"
+      LOG_LEVEL: info
+      # The consumer runs inside the API, as on Render (CLAUDE.md: an API-only
+      # orchestrator fills the queue and processes nothing).
+      WORKER_MODE: embedded
+      # Straight to the CLI's Postgres: pg-boss needs a session connection.
+      DATABASE_URL: postgresql://postgres:postgres@supabase_db_qualifier:5432/postgres
+      SUPABASE_URL: http://supabase_kong_qualifier:8000
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:?run .\qualifier.ps1 up}
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?run .\qualifier.ps1 up}
+      GRADING_ENGINE_URL: http://grading-engine:4001
+      PUBLIC_WEB_URL: http://localhost:3000
+      # From local/.env. Without a key the pipeline runs and every model call
+      # fails, so documents end rejected and applications in manual review.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # The models render.yaml declares (CLAUDE.md: MODEL_DEFAULT must not be a
+      # thinking model on the default path).
+      MODEL_DEFAULT: ${MODEL_DEFAULT:-claude-sonnet-5-5}
+      MODEL_ESCALATION: ${MODEL_ESCALATION:-claude-sonnet-5}
+      MODEL_TRANSCRIPTION: ${MODEL_TRANSCRIPTION:-claude-haiku-5-5}
+      # Optional, from local/.env: Resend for e-mail (letters, privacy notices).
+      # Unset, notices wait in the outbox, as they do in production today.
+      MAIL_API_KEY: ${MAIL_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    networks: [default, supabase]
+    ports:
+      - "127.0.0.1:4002:4002"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4002/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../web
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:?run .\qualifier.ps1 up}
+        # Cloudflare's published test site key: the widget always passes. Lets
+        # the client's consent page work locally; it protects nothing.
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+    depends_on:
+      ai-orchestrator:
+        condition: service_healthy
+    environment:
+      PORT: "3000"
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:?run .\qualifier.ps1 up}
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?run .\qualifier.ps1 up}
+      AI_ORCHESTRATOR_URL: http://ai-orchestrator:4002
+      GRADING_ENGINE_URL: http://grading-engine:4001
+      # The test secret that matches the site key above.
+      TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
+      MAIL_API_KEY: ${MAIL_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      SUPABASE_INTERNAL_HOST: supabase_kong_qualifier
+      SUPABASE_INTERNAL_PORT: "8000"
+    # Next's server code calls the same http://127.0.0.1:54321 the browser
+    # does, and inside this container that address is the container itself.
+    # web-start.mjs forwards it to the Supabase gateway, then starts Next.
+    volumes:
+      - ./web-start.mjs:/app/web-start.mjs:ro
+    command: ["node", "web-start.mjs"]
+    networks: [default, supabase]
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
