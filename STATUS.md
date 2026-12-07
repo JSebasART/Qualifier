@@ -179,7 +179,7 @@ exited 0 in about 6 minutes.
 
 | Service | Render id | Deployed commit (`main`) |
 | --- | --- | --- |
-| `qualifier-web` | `srv-da0nst5bedkc73b76bc0` | `b13014b` (2026-11-24) |
+| `qualifier-web` | `srv-da0nst5bedkc73b76bc0` | `7b583e6` (live since 2026-11-24 16:19 UTC; read from Render on 2026-12-07) |
 | `qualifier-ai-orchestrator` | `srv-da0n7dlbedkc73b5lg8g` | `5c9fc1f`, embedded worker |
 | `qualifier-grading-engine` | `srv-da0n6ak9v7es739oo1eg` | `cc04cbd` |
 
@@ -189,9 +189,12 @@ each repo's local `main` and the umbrella's pins are at `release-0.1` (see
 three services are on Render's free plan: they sleep after 15 idle minutes,
 so warm them before a demo (RUNBOOK.md).
 
-Last checked 2026-11-24 ~02:40 UTC, after web's deploy: web booted clean and
-serves the Spanish sign-in, signed-out routes redirect to it, both services'
-`/health` answer 200, and `/health/queue` is `ok` with nothing waiting.
+Last checked 2026-11-24 ~02:40 UTC, after web's `b13014b` deploy: web booted
+clean and serves the Spanish sign-in, signed-out routes redirect to it, both
+services' `/health` answer 200, and `/health/queue` is `ok` with nothing
+waiting. `7b583e6` (the privacy testing-mode switch) replaced it at 16:19 UTC
+the same day; Render reports that deploy `live`, but the site was not checked
+by hand after it.
 
 ## Database
 
