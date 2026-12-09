@@ -752,15 +752,40 @@ The rest is the documents' own data:
 
 In the order they should be done.
 
-1. **Live webhook test on the deployed site.** Needs the owner signed in:
+1. **Probable leak: agents can read sensitive form answers.** It was found on
+   2026-12-08 in the Qualifier-CRM fork, which inherited this code, and was
+   confirmed there by a probe as a real agent, rolled back. It has not been
+   probed here yet. In the fork, a staff member with role `agent` read every
+   answer in `applications.form_data`, including fields marked
+   `"sensitive": true`, with a direct PostgREST select:
+   - `applications_select` has no role arm, and `authenticated` holds SELECT
+     on the column, so the masking lives only in `application_form_for_viewer()`
+     (first written in `20261111000200_privacy_execution_security.sql`);
+   - `web/src/components/applications/application-detail.tsx` selects the
+     column and drops it in the browser for agents, after it has crossed the
+     network;
+   - `case_bundle`, an invoker function doing `select *`, returned it to the
+     case screen.
+
+   This repository has the same policy, no column revoke and the same screen
+   code. The fork's fix is branch `p8/sec-2` in `qualifier-crm-db` and
+   `qualifier-crm-web`. It replaces the table-level SELECT with a column list:
+   a table grant makes a column revoke a no-op. It also reads every answer
+   through the masking function, and it has a 45-assertion attacker test. The
+   next steps:
+   1. Confirm the leak on the local stack.
+   2. Port the fix to `develop`.
+   3. Production (`jskuoazhcgfyetxrmxyi`) waits for the owner's yes.
+
+2. **Live webhook test on the deployed site.** Needs the owner signed in:
    create a webhook destination pointed at the in-app test receiver, send
    only the synthetic test event, walk a «CRM simulado» HubSpot destination,
    then disconnect both.
-2. **Not yet exercised against the real services:** transcription and Message
+3. **Not yet exercised against the real services:** transcription and Message
    Batches (Anthropic), Voyage AI (no account), and any real HubSpot,
    Dynamics or Odoo account (adapters are tested against recorded responses
    only).
-3. **Owner checklist before any real data** (`LPD-0`, guided by
+4. **Owner checklist before any real data** (`LPD-0`, guided by
    `scripts/plan2-owner-checklist.sh`):
    - rotate the database password, then update `DATABASE_URL` on the
      orchestrator and in the secrets file;
@@ -775,6 +800,6 @@ In the order they should be done.
    - approve a retention policy (none exists, so retention has never run on
      real data);
    - legal review (L1–L13).
-4. **Known risks.** Nothing monitors the services (`NEG-2`). Prompt-injection
+5. **Known risks.** Nothing monitors the services (`NEG-2`). Prompt-injection
    resistance of the agents against hostile documents has not been tested.
    GitHub Actions results cannot be read from this machine.
