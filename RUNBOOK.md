@@ -102,13 +102,22 @@ own probe of `HEAD /` gets a 401 and logs "rejected unauthenticated request";
 that is expected.
 
 To tell which `web` build is live, look for UI text — the Spanish sign-in says
-"Iniciar sesión". `<html lang>` is `en` in every build, so it proves nothing.
+"Iniciar sesión". Since the 2026-12-11 build that text is rendered in the
+browser: the served HTML has «Verificando tu sesión…», and its title is
+"Tramiq". `<html lang>` is `en` in every build, so it proves nothing. Render's
+deploy list names the commit.
 
 ## Promote develop to main
 
-**Blocked since 2026-11-29:** GitHub suspended the account the repos live under,
-so no push reaches Render. Until that is resolved, run current code locally
-(§ "Local development").
+**GitHub access.** The repos live under `JSebasART`. Since 2026-12-11 every
+remote is `git@github-qualifier:JSebasART/<repo>.git`, an SSH alias for the key
+`~/.ssh/id_ed25519_qualifier`. The default `github.com` key belongs to the
+fork's account, which cannot see these repos and answers "Repository not
+found". A fresh clone takes `.gitmodules`' `git@github.com:` URLs, so repoint
+each remote first:
+`git -C <repo> remote set-url origin git@github-qualifier:JSebasART/<repo>.git`.
+(Pushes were blocked from 2026-11-29 to 2026-12-11, while the account was
+suspended.)
 
 This deploys: Render rebuilds each service on a push to `main`. Pushes run in
 deploy order — `docs` and `db` deploy nothing, then grading-engine, the
@@ -466,8 +475,9 @@ For a new dev or demo project (`BLK-4`), or disaster recovery.
 ## Local development
 
 **The whole product, in Docker (since 2026-11-29): `local/`.** Use this
-first. GitHub suspended the account Render deploys from, so this is the way
-to run current code. Steps are in [`local/README.md`](local/README.md):
+first. It was the only way to run current code while GitHub was suspended
+(2026-11-29 to 2026-12-11), and it is still the way to run it without
+touching production. Steps are in [`local/README.md`](local/README.md):
 
 1. install WSL 2 and Docker Desktop;
 2. copy `local/env.example` to `local/.env` and add `ANTHROPIC_API_KEY`;

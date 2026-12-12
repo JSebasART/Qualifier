@@ -1,4 +1,4 @@
-# Status — verified 2026-12-01
+# Status — verified 2026-12-11
 
 One snapshot of what is true now. Until 2026-11-15 this file was a dated log
 of every deploy since 2026-09-06 (1,300 lines). That log is in git history:
@@ -13,6 +13,57 @@ into one profile with provenance, enforces El Salvador's data-protection law
 (LPDP) in the database, and sends the profile to a CRM. There is no paying
 customer and no real applicant data yet; the two tenants hold demo and QA
 data.
+
+## Deployed 2026-12-11: develop promoted
+
+GitHub access came back (see "GitHub suspended" below), so every repo's
+`develop` went to `main` and Render deployed it. That shipped everything
+held back since 2026-11-24: Plan 5, release 0.1's two fixes, the flow audit
+(`docs/flows/`), the «marked paper» design pass (`docs/design-system.md`)
+and Next.js 16.4.5.
+
+- **Migration first.** `20261211000000_flow_audit_fixes.sql` (db `aaf6d02`)
+  is applied to production, ledger row 55 (`20261212050052
+  flow_audit_fixes`). The method was RUNBOOK's:
+  - **Baseline.** The five functions it replaces hashed exactly as their last
+    migration files on production (`md5(prosrc)`), so it overwrote nothing
+    that existed only there.
+  - **Upload and rehearsal.** It went up as two md5-checked chunks
+    (`_staging.chunks`, `fa1211`) and was rehearsed in one rolled-back
+    transaction, which checked:
+    - a resolved case refused;
+    - a bad brand colour refused, a valid one saved;
+    - an underwriter refused the brand and shown 0 of the 2 privacy notices;
+    - DELETE on products and playbooks closed to staff;
+    - each product listed once on the setup checklist;
+    - 0 security-definer functions open to `anon`, before and after.
+  - **Apply.** `apply_migration` ran the staged text only if its md5 matched
+    the file.
+  - **After.** Every new function body hashes as in the file. The advisor's
+    only new item is `set_tenant_branding` under
+    `authenticated_security_definer_function_executable`, as for every staff
+    RPC.
+- **Deployed** (`main`, Render, 2026-12-12 ~05:04 UTC):
+
+  | Repo | Commit |
+  | --- | --- |
+  | web | `29db70a` |
+  | ai-orchestrator | `cb94596` |
+  | db | `aaf6d02` |
+  | docs | `fd3295c` |
+  | grading-engine | `cc04cbd` (unchanged) |
+
+  Render built web's image from the lockfile regenerated for Next.js 16.4.5,
+  so that lockfile is proven on Linux.
+- **Checked after:**
+  - both services' `/health` answer 200;
+  - `/health/queue` is `ok`, nothing waiting, no errors;
+  - the sign-in page renders the new design with «Iniciar sesión» and no
+    console errors.
+
+  Nobody signed in: the deployed screens of the flow audit are tested on the
+  local harness only (28 Playwright tests, `docs/flows/proposal.md`).
+- **Tags.** `release-0.1` is pushed in all six repos.
 
 ## Release 0.1, the first complete beta (2026-12-01)
 
@@ -29,11 +80,20 @@ fast-forwarded to `develop`, and the umbrella pins those commits:
 
 [`RELEASE-0.1.md`](RELEASE-0.1.md) has what is in it, how it was checked,
 and the known issues.
-- **Not deployed and not pushed:** GitHub is still suspended. It runs
-  locally with `local\qualifier.ps1 up`.
+- **Pushed and deployed on 2026-12-11**, together with what came after it
+  (see "Deployed 2026-12-11"). Until then it ran only locally, with
+  `local\qualifier.ps1 up`.
 - **Production's database already has its schema.**
 
-## GitHub suspended: nothing can be promoted (2026-11-29)
+## GitHub suspended, 2026-11-29 to 2026-12-11
+
+**Over on 2026-12-11.** `JSebasART` answers again with a new SSH key,
+`~/.ssh/id_ed25519_qualifier`. Every Qualifier remote (umbrella and
+submodules) is now `git@github-qualifier:JSebasART/<repo>.git`, an alias
+in `~/.ssh/config`, because the default `github.com` key belongs to the
+fork's account, `SebasJimenez-dev`. `.gitmodules` keeps `git@github.com:`,
+so a fresh clone's remotes must be repointed. What follows is the record
+of the gap.
 
 Every fetch and push answers *«Your account is suspended»*. SSH still
 authenticates as `JSebasART`, but the account is suspended, and the repos and
@@ -179,22 +239,17 @@ exited 0 in about 6 minutes.
 
 | Service | Render id | Deployed commit (`main`) |
 | --- | --- | --- |
-| `qualifier-web` | `srv-da0nst5bedkc73b76bc0` | `7b583e6` (live since 2026-11-24 16:19 UTC; read from Render on 2026-12-07) |
-| `qualifier-ai-orchestrator` | `srv-da0n7dlbedkc73b5lg8g` | `5c9fc1f`, embedded worker |
+| `qualifier-web` | `srv-da0nst5bedkc73b76bc0` | `29db70a` (live since 2026-12-12 05:03 UTC) |
+| `qualifier-ai-orchestrator` | `srv-da0n7dlbedkc73b5lg8g` | `cb94596`, embedded worker (live since 2026-12-12 05:02 UTC) |
 | `qualifier-grading-engine` | `srv-da0n6ak9v7es739oo1eg` | `cc04cbd` |
 
-This table is what Render runs, older than release 0.1. Since 2026-12-01
-each repo's local `main` and the umbrella's pins are at `release-0.1` (see
-"Release 0.1" above). They are not pushed while GitHub is suspended. All
-three services are on Render's free plan: they sleep after 15 idle minutes,
+This table is what Render runs, read from Render on 2026-12-11; it matches
+each repo's `main` and the umbrella's pins. All three services are on Render's free plan: they sleep after 15 idle minutes,
 so warm them before a demo (RUNBOOK.md).
 
-Last checked 2026-11-24 ~02:40 UTC, after web's `b13014b` deploy: web booted
-clean and serves the Spanish sign-in, signed-out routes redirect to it, both
-services' `/health` answer 200, and `/health/queue` is `ok` with nothing
-waiting. `7b583e6` (the privacy testing-mode switch) replaced it at 16:19 UTC
-the same day; Render reports that deploy `live`, but the site was not checked
-by hand after it.
+Last checked 2026-12-12 ~05:10 UTC, after the deploys above. Both services'
+`/health` answer 200 and `/health/queue` is `ok` with nothing waiting. The
+sign-in page renders, with no console errors.
 
 ## Database
 
@@ -239,7 +294,7 @@ enforcement on in both tenants; 0 integration destinations.
 | 3. Client data | 2026-11-13 | Facts with source and date, survivorship profile with conflicts, enrichment and employer catalogue, transcription, full-text and semantic search, segments, dashboards, pseudonymized analytics replica |
 | 4. CRM export | 2026-11-15 | `integration_payload()`, event outbox, signed webhooks, public API v1, CSV/XLSX CRM templates, propagation of erasures and restrictions |
 | 4b. Native connectors | 2026-11-15 | HubSpot, Dynamics 365 and Odoo with wizard and versioned mappings, «CRM simulado», retention deletes the CRM copy |
-| 5. Intake, letters, repeated facts | not deployed | One intake area sorted into documents, files normalized to JPEG/PDF, resumable uploads, per-company letter sending, field rules against repeated facts. See "Plan 5" |
+| 5. Intake, letters, repeated facts | 2026-12-11 (schema since 2026-11-27) | One intake area sorted into documents, files normalized to JPEG/PDF, resumable uploads, per-company letter sending, field rules against repeated facts. See "Plan 5" |
 
 Design records: [`plans/`](plans/README.md). Integration guide:
 `docs/integrations.md`.
@@ -691,8 +746,8 @@ Checked on production after the apply:
   no policy, pgmq's mutable search paths and leaked-password protection
   (owner checklist) were all there before.
 
-The deployed `main` code (web `7b583e6`, ai-orchestrator `5c9fc1f`) works
-with this schema:
+The `main` code deployed until 2026-12-11 (web `7b583e6`, ai-orchestrator
+`5c9fc1f`) worked with this schema:
 - staff uploads still insert `uploaded` rows, which the policy admits;
 - no company has letters on, so the decision trigger does nothing;
 - `record_document_facts()` adds `dropped` only when it drops something.
