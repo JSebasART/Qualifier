@@ -99,8 +99,11 @@ These are load-bearing decisions, each one already paid for once.
 - **The database is the security boundary, and it takes three mechanisms.**
   Route protection in `web` is client-side only. RLS decides which *rows* a
   caller may touch — `rls_isolation_test.sql` (31 assertions) proves that read
-  isolation holds. It cannot decide *columns*, which is why `role` and
-  `tenant_id` are closed with column privileges instead, and it cannot express a
+  isolation holds. It cannot decide *columns*, which is why `role`,
+  `tenant_id` and `applications.form_data` are closed with column privileges
+  instead. `form_data` was open until 2026-12-12 (`SEC-2`), and an agent read
+  the answers a product marks sensitive straight from the table. A screen
+  reads them only through `application_form_for_viewer()`. RLS also cannot express a
   *transition*, which is why deciding a case goes through `decide_case()` and
   its siblings rather than an UPDATE. `write_authorization_test.sql` (38
   assertions) covers that side, and both run in CI only since `db` `3c96a75`

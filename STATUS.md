@@ -1,4 +1,4 @@
-# Status — verified 2026-12-11
+# Status — verified 2026-12-12
 
 One snapshot of what is true now. Until 2026-11-15 this file was a dated log
 of every deploy since 2026-09-06 (1,300 lines). That log is in git history:
@@ -13,6 +13,80 @@ into one profile with provenance, enforces El Salvador's data-protection law
 (LPDP) in the database, and sends the profile to a CRM. There is no paying
 customer and no real applicant data yet; the two tenants hold demo and QA
 data.
+
+## Deployed 2026-12-12: sensitive form answers closed (`SEC-2`)
+
+A staff member with role `agent` could read every answer in
+`applications.form_data`, including the fields a product marks
+`"sensitive": true`. It was found on 2026-12-08 in the Qualifier-CRM fork,
+which inherited this code. On production the hole was latent, because no
+product marks a field sensitive yet.
+
+- **Confirmed** on a scratch copy of the local database. A fixture agent's
+  PostgREST request `applications?select=form_data` returned
+  `"smoker":"yes"`, and so did its `case_bundle()`, while
+  `application_form_for_viewer()` masked that answer. There were three causes:
+  - `applications_select` has no role arm, and `authenticated` held SELECT on
+    the whole table, so the masking lived only in that function;
+  - `application-detail.tsx` selected the raw column and dropped it in the
+    browser for agents, after it had crossed the network;
+  - `case_bundle`, an invoker function doing `select *`, returned it to the
+    case screen.
+- **The fix**, ported from the fork's branch `p8/sec-2`:
+  - **db `ad15605`** (`20261212000000_applications_form_data_closed.sql`):
+    - SELECT on `applications` becomes a column list without `form_data`,
+      for `authenticated` and `anon`;
+    - `case_bundle()` takes the answers from the masking function and returns
+      `masked_keys`;
+    - `decision_letter()` names its columns;
+    - `dashboard_metrics()` reads the income through the new
+      `application_form_answer()`.
+  - **web `b1818da`:** both screens read the answers only through the
+    functions. A unit test refuses any `.from("applications")` select of
+    `form_data` or `*`.
+- **Tests:**
+  - `applications_form_data_test.sql` has 52 assertions written from the
+    attacker's side, 7 more than the fork's: the superadmin, and a dashboard
+    band an agent must not see. It failed at assertion 1 before the
+    migration.
+  - Every pgTAP suite passes on a fresh build: 3,605 assertions in 51 files.
+  - web: typecheck and lint are clean, 723 unit tests and 28 screen tests
+    pass.
+- **Shipped in an order that never breaks a screen:**
+  1. **web first**, live at 07:12:50 UTC. It reads the answers through the
+     function, which exists since `20261111000200`, so it works on either
+     schema.
+  2. **The migration**, ledger row 56 (`20261212071348
+     applications_form_data_closed`), by RUNBOOK's method:
+     - **Baseline:** the three functions it replaces hashed as their last
+       migration files.
+     - **Staging:** two md5-checked chunks (`_staging.chunks`, `sec2`).
+     - **Rehearsal**, rolled back, with `monthly_income` marked sensitive on a
+       `seguros` product:
+       - an agent was refused the column and `*` (`42501`);
+       - the viewer function and `case_bundle` masked `monthly_income` and
+         kept the other answers, and `application_form_answer` returned null;
+       - the agent's insert still worked;
+       - underwriter, administrator and superadmin got the answer through the
+         functions, never through the column;
+       - `decision_letter`, `dashboard_metrics`, `quality_sample` and
+         `search_clients` ran;
+       - `anon` was refused.
+     - **Apply:** `apply_migration` ran the staged text only if its md5
+       matched the file.
+  3. **After:**
+     - the four function bodies hash as in the file;
+     - `form_data` is the only column closed to `authenticated` and `anon`;
+     - INSERT is kept, and the service role still reads the column;
+     - 0 security-definer functions are open to `anon`;
+     - the advisor's only new item is `application_form_answer` under
+       `authenticated_security_definer_function_executable`;
+     - the live API, called with the publishable key, answers
+       `select=form_data` and `select=*` with `401` / `42501`, and
+       `select=id` with `200`.
+  4. db `ad15605` and docs `26a1d98` promoted to `main`.
+
+  Nobody signed in: the two screens are tested on the local harness.
 
 ## Deployed 2026-12-11: develop promoted
 
@@ -239,23 +313,24 @@ exited 0 in about 6 minutes.
 
 | Service | Render id | Deployed commit (`main`) |
 | --- | --- | --- |
-| `qualifier-web` | `srv-da0nst5bedkc73b76bc0` | `29db70a` (live since 2026-12-12 05:03 UTC) |
+| `qualifier-web` | `srv-da0nst5bedkc73b76bc0` | `b1818da` (live since 2026-12-12 07:12 UTC) |
 | `qualifier-ai-orchestrator` | `srv-da0n7dlbedkc73b5lg8g` | `cb94596`, embedded worker (live since 2026-12-12 05:02 UTC) |
 | `qualifier-grading-engine` | `srv-da0n6ak9v7es739oo1eg` | `cc04cbd` |
 
-This table is what Render runs, read from Render on 2026-12-11; it matches
+This table is what Render runs, read from Render on 2026-12-12; it matches
 each repo's `main` and the umbrella's pins. All three services are on Render's free plan: they sleep after 15 idle minutes,
 so warm them before a demo (RUNBOOK.md).
 
-Last checked 2026-12-12 ~05:10 UTC, after the deploys above. Both services'
-`/health` answer 200 and `/health/queue` is `ok` with nothing waiting. The
-sign-in page renders, with no console errors.
+Last checked 2026-12-12 ~07:15 UTC, after web's `SEC-2` deploy. The
+orchestrator's `/health` answers 200, and sign-in at `/` answers 200
+(`/login` redirects there since the design pass). `/health/queue` was last
+read at ~05:10 UTC, `ok` with nothing waiting.
 
 ## Database
 
 | Project | Ref | Ledger rows |
 | --- | --- | --- |
-| Production | `jskuoazhcgfyetxrmxyi` | 54 (2026-11-27) |
+| Production | `jskuoazhcgfyetxrmxyi` | 56 (2026-12-12) |
 | Development | `vtcrbrajexbsberrqwvo` | 63 |
 
 Every migration since Plan 1 was replayed locally, rehearsed in a rolled-back
@@ -807,40 +882,15 @@ The rest is the documents' own data:
 
 In the order they should be done.
 
-1. **Probable leak: agents can read sensitive form answers.** It was found on
-   2026-12-08 in the Qualifier-CRM fork, which inherited this code, and was
-   confirmed there by a probe as a real agent, rolled back. It has not been
-   probed here yet. In the fork, a staff member with role `agent` read every
-   answer in `applications.form_data`, including fields marked
-   `"sensitive": true`, with a direct PostgREST select:
-   - `applications_select` has no role arm, and `authenticated` holds SELECT
-     on the column, so the masking lives only in `application_form_for_viewer()`
-     (first written in `20261111000200_privacy_execution_security.sql`);
-   - `web/src/components/applications/application-detail.tsx` selects the
-     column and drops it in the browser for agents, after it has crossed the
-     network;
-   - `case_bundle`, an invoker function doing `select *`, returned it to the
-     case screen.
-
-   This repository has the same policy, no column revoke and the same screen
-   code. The fork's fix is branch `p8/sec-2` in `qualifier-crm-db` and
-   `qualifier-crm-web`. It replaces the table-level SELECT with a column list:
-   a table grant makes a column revoke a no-op. It also reads every answer
-   through the masking function, and it has a 45-assertion attacker test. The
-   next steps:
-   1. Confirm the leak on the local stack.
-   2. Port the fix to `develop`.
-   3. Production (`jskuoazhcgfyetxrmxyi`) waits for the owner's yes.
-
-2. **Live webhook test on the deployed site.** Needs the owner signed in:
+1. **Live webhook test on the deployed site.** Needs the owner signed in:
    create a webhook destination pointed at the in-app test receiver, send
    only the synthetic test event, walk a «CRM simulado» HubSpot destination,
    then disconnect both.
-3. **Not yet exercised against the real services:** transcription and Message
+2. **Not yet exercised against the real services:** transcription and Message
    Batches (Anthropic), Voyage AI (no account), and any real HubSpot,
    Dynamics or Odoo account (adapters are tested against recorded responses
    only).
-4. **Owner checklist before any real data** (`LPD-0`, guided by
+3. **Owner checklist before any real data** (`LPD-0`, guided by
    `scripts/plan2-owner-checklist.sh`):
    - rotate the database password, then update `DATABASE_URL` on the
      orchestrator and in the secrets file;
@@ -855,6 +905,6 @@ In the order they should be done.
    - approve a retention policy (none exists, so retention has never run on
      real data);
    - legal review (L1–L13).
-5. **Known risks.** Nothing monitors the services (`NEG-2`). Prompt-injection
+4. **Known risks.** Nothing monitors the services (`NEG-2`). Prompt-injection
    resistance of the agents against hostile documents has not been tested.
    GitHub Actions results cannot be read from this machine.
